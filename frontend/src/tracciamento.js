@@ -16,7 +16,7 @@
  */
 
 // ID del contenitore Google Tag Manager (es. 'GTM-ABC1234'). Vuoto = Tag Manager spento.
-export const GTM_ID = '';
+export const GTM_ID = 'GTM-PDBK2SB4';
 
 const dataLayer = () => {
   if (typeof window === 'undefined') return null;
