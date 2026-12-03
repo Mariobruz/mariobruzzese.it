@@ -100,7 +100,7 @@ const PROGETTI_REALIZZATI = [
 
 const scorri = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-const btnVerde = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f8a6a] text-white font-bold px-6 py-3 hover:bg-[#0c7458] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f8a6a] transition-colors';
+const btnVerde = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#0b7a5e] text-white font-bold px-6 py-3 hover:bg-[#09634c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b7a5e] transition-colors';
 
 function Foto({ nome, alt, className = '' }) {
   return (
@@ -136,12 +136,12 @@ function SchedaCaso({ caso, aperto, onToggle, onContatto, larga }) {
         </div>
         <div className={`p-6 ${larga ? 'md:flex md:flex-col md:justify-center md:p-10' : ''}`}>
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0f8a6a]"><Icona className="w-5 h-5" /></span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0b7a5e]"><Icona className="w-5 h-5" /></span>
             <h3 className="text-2xl font-bold text-gray-900 leading-tight">{caso.titolo}</h3>
           </div>
           <p className="mt-3 text-gray-700 leading-relaxed">{caso.breve}</p>
           <button type="button" onClick={onToggle} aria-expanded={aperto} aria-controls={`dettaglio-${caso.id}`}
-            className="mt-4 inline-flex items-center gap-2 font-bold text-[#0f8a6a] hover:text-[#0b5e48] rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f8a6a]">
+            className="mt-4 inline-flex items-center gap-2 font-bold text-[#0b7a5e] hover:text-[#0b5e48] rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b7a5e]">
             {aperto ? 'Chiudi l’esempio' : 'Vedi l’esempio'}
             <ChevronDown className={`w-4 h-4 transition-transform ${aperto ? 'rotate-180' : ''}`} />
           </button>
@@ -194,14 +194,14 @@ function ModuloContatto({ settore, setSettore, campoRef }) {
   if (stato.fase === 'inviato') {
     return (
       <div className="rounded-2xl bg-white p-8 text-center text-gray-800" role="status">
-        <Check className="mx-auto w-10 h-10 text-[#0f8a6a]" />
+        <Check className="mx-auto w-10 h-10 text-[#0b7a5e]" />
         <h3 className="mt-3 text-2xl font-bold text-gray-900">Richiesta inviata</h3>
         <p className="mt-2">Ti rispondiamo entro un giorno lavorativo per una prima valutazione del progetto.</p>
       </div>
     );
   }
 
-  const input = (k) => `mt-1 w-full rounded-lg border-2 ${errori[k] ? 'border-rose-500' : 'border-gray-300'} bg-white px-3 py-2.5 text-gray-900 focus:border-[#0f8a6a] focus:outline-none`;
+  const input = (k) => `mt-1 w-full rounded-lg border-2 ${errori[k] ? 'border-rose-500' : 'border-gray-300'} bg-white px-3 py-2.5 text-gray-900 focus:border-[#0b7a5e] focus:outline-none`;
   return (
     <form onSubmit={invia} noValidate className="rounded-2xl bg-white p-6 sm:p-8 text-gray-800 grid gap-4 sm:grid-cols-2">
       <label className="block sm:col-span-2">
@@ -283,7 +283,7 @@ const CaseStudies = () => {
         <div className="grid lg:grid-cols-2 bg-[#0f2742] lg:min-h-[580px]">
           <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5 }}
             className="px-6 sm:px-12 lg:pl-[max(3rem,calc((100vw-80rem)/2+1.5rem))] py-14 lg:py-16 flex flex-col justify-center text-white">
-            <p className="mb-4 inline-flex w-fit items-center rounded-full bg-[#0f8a6a] px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-white">La formula win-win</p>
+            <p className="mb-4 inline-flex w-fit items-center rounded-full bg-[#0b7a5e] px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-white">La formula win-win</p>
             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.05]">Più clienti, senza regalare la formazione</h1>
             <p className="mt-6 text-lg sm:text-xl text-gray-100 max-w-xl">
               Rendi più competitivo il tuo preventivo mantenendo il tuo compenso. Se il fondo copre la formazione del personale, l’azienda ottiene
@@ -304,16 +304,16 @@ const CaseStudies = () => {
       <div className="max-w-6xl mx-auto px-6">
         {/* ------------------------------------------------ tre schede */}
         <section className="pt-14">
-          <p className="text-sm font-bold uppercase tracking-wider text-[#0f8a6a]">La formula win-win</p>
+          <p className="text-sm font-bold uppercase tracking-wider text-[#0b7a5e]">La formula win-win</p>
           <h2 className="mt-1 text-3xl sm:text-4xl font-bold text-gray-900">Un vantaggio per tutti e tre</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {ATTORI.map((a, i) => {
               const Icona = a.icona;
               const mb = i === 2;
               return (
-                <div key={a.titolo} className={`rounded-2xl border p-6 shadow-sm ${mb ? 'border-[#0f8a6a] bg-[#f1fbf5]' : 'border-gray-200 bg-white'}`}>
+                <div key={a.titolo} className={`rounded-2xl border p-6 shadow-sm ${mb ? 'border-[#0b7a5e] bg-[#f1fbf5]' : 'border-gray-200 bg-white'}`}>
                   <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d5f3e1] text-[#0f8a6a] font-bold">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d5f3e1] text-[#0b7a5e] font-bold">
                       {Icona ? <Icona className="w-6 h-6" /> : 'MB'}
                     </span>
                     <h3 className="text-2xl font-bold text-gray-900">{a.titolo}</h3>
@@ -333,7 +333,7 @@ const CaseStudies = () => {
                 <Foto nome="iso-9001" alt="Una responsabile qualità e un capo reparto controllano la documentazione vicino alla linea produttiva" />
               </div>
               <div className="p-6 sm:p-10 flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-[#0f8a6a] font-bold uppercase tracking-wide text-sm"><Award className="w-5 h-5" /> Caso principale</div>
+                <div className="flex items-center gap-2 text-[#0b7a5e] font-bold uppercase tracking-wide text-sm"><Award className="w-5 h-5" /> Caso principale</div>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-gray-900">ISO 9001 · Un esempio di preventivo</h2>
                 <p className="mt-4 text-gray-700 text-lg leading-relaxed">
                   Un consulente prepara l’impresa alla certificazione ISO 9001. L’azienda deve anche formare le persone che gestiranno la documentazione,
@@ -424,7 +424,7 @@ const CaseStudies = () => {
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
             {PASSI.map((p, i) => (
               <li key={p.titolo} className="rounded-2xl bg-white p-6 shadow-sm">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0f8a6a] text-white font-bold text-lg">{i + 1}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0b7a5e] text-white font-bold text-lg">{i + 1}</span>
                 <h3 className="mt-4 text-xl font-bold text-gray-900">{p.titolo}</h3>
                 <p className="mt-2 text-gray-700 leading-relaxed">{p.testo}</p>
               </li>
@@ -442,7 +442,7 @@ const CaseStudies = () => {
                 <h3 className="text-xl font-bold text-gray-900">{p.titolo}</h3>
                 <p className="text-sm text-gray-500">{p.settore}</p>
                 <p className="mt-2 text-gray-700">{p.testo}</p>
-                <ul className="mt-3 space-y-1">{p.risultati.map((r) => <li key={r} className="flex gap-2"><Check className="w-5 h-5 text-[#0f8a6a]" />{r}</li>)}</ul>
+                <ul className="mt-3 space-y-1">{p.risultati.map((r) => <li key={r} className="flex gap-2"><Check className="w-5 h-5 text-[#0b7a5e]" />{r}</li>)}</ul>
               </div>
             ))}
           </div>

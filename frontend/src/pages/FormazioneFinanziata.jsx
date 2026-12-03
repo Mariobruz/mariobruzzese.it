@@ -25,10 +25,10 @@ const MSG_WA = 'Ciao, vorrei informazioni sui corsi di formazione finanziata per
 
 // riquadri delle 4 aree (classi scritte per intero: Tailwind le deve trovare nel codice)
 const TILE = {
-  generale: { icona: GraduationCap, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0f8a6a]' },
-  digitale: { icona: Laptop, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0f8a6a]' },
-  innovazione: { icona: Settings, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0f8a6a]' },
-  organizzazione: { icona: Users, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0f8a6a]' },
+  generale: { icona: GraduationCap, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0b7a5e]' },
+  digitale: { icona: Laptop, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0b7a5e]' },
+  innovazione: { icona: Settings, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0b7a5e]' },
+  organizzazione: { icona: Users, classe: 'bg-white border border-gray-200 shadow-sm hover:border-[#0b7a5e]' },
 };
 const ICONA_AREA = {
   Sicurezza: ShieldCheck, 'Intelligenza artificiale': Sparkles, Marketing: Megaphone, Lingue: Languages,
@@ -109,7 +109,7 @@ function Passi({ passo }) {
         const n = i + 1; const ora = passo === n; const fatto = passo > n;
         return (
           <li key={v} className={`flex items-center gap-3 ${n < voci.length ? 'flex-1' : ''}`}>
-            <span className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center font-bold border-2 ${ora || fatto ? 'bg-[#0f8a6a] border-[#0f8a6a] text-white' : 'border-gray-400 text-gray-500'}`}>
+            <span className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center font-bold border-2 ${ora || fatto ? 'bg-[#0b7a5e] border-[#0b7a5e] text-white' : 'border-gray-400 text-gray-500'}`}>
               {fatto ? <Check className="w-5 h-5" /> : n}
             </span>
             <span className={`text-sm sm:text-base whitespace-nowrap ${ora ? 'font-bold text-gray-900' : 'text-gray-600 hidden sm:inline'}`}>{v}</span>
@@ -257,7 +257,7 @@ export default function FormazioneFinanziata() {
       </dl>
       {passo === 1 && (
         <button type="button" onClick={vaiAiDati} disabled={!selezione.length}
-          className="mt-5 w-full rounded-xl bg-[#0f8a6a] text-white font-bold text-lg py-3.5 hover:bg-[#0c7458] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+          className="mt-5 w-full rounded-xl bg-[#0b7a5e] text-white font-bold text-lg py-3.5 hover:bg-[#09634c] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
           {selezione.length ? 'Prosegui con i dati aziendali' : 'Invia la richiesta'}
         </button>
       )}
@@ -312,7 +312,7 @@ export default function FormazioneFinanziata() {
             <Search className="w-6 h-6 text-gray-800 absolute left-5 top-1/2 -translate-y-1/2" />
             <input type="search" value={cerca} onChange={(e) => { setCerca(e.target.value); setPasso(1); }} onKeyDown={(e) => e.key === 'Enter' && scorri('catalogo')}
               placeholder="Cerca un corso, ad esempio sicurezza o inglese" aria-label="Cerca un corso"
-              className="w-full rounded-xl border-2 border-gray-200 focus:border-[#0f8a6a] bg-white outline-none pl-14 pr-4 py-4 text-lg text-gray-900" />
+              className="w-full rounded-xl border-2 border-gray-200 focus:border-[#0b7a5e] bg-white outline-none pl-14 pr-4 py-4 text-lg text-gray-900" />
           </label>
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {TEMI_FINANZIATI.map((t) => {
@@ -320,7 +320,7 @@ export default function FormazioneFinanziata() {
               return (
                 <button key={t.id} type="button" onClick={() => scegliTema(t.id)}
                   className={`text-left rounded-xl p-5 sm:p-7 transition-all hover:-translate-y-0.5 hover:shadow-md ${s.classe} ${tema === t.id ? 'ring-2 ring-[#0f2742]' : ''}`}>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0f8a6a]"><s.icona className="w-7 h-7" strokeWidth={1.8} /></span>
+                  <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0b7a5e]"><s.icona className="w-7 h-7" strokeWidth={1.8} /></span>
                   <span className="block mt-4 font-bold text-[#0f2742] text-lg sm:text-2xl leading-tight" style={{ fontFamily: "'Crimson Text', serif" }}>{t.nome}</span>
                   <span className="block mt-3 font-bold text-gray-600">{conta((c) => c.tema === t.id)}</span>
                 </button>
@@ -366,13 +366,13 @@ export default function FormazioneFinanziata() {
                           <span className="flex items-center gap-1.5 font-bold text-gray-800 whitespace-nowrap"><Clock className="w-5 h-5" /> {c.ore} ore</span>
                           {sel ? (
                             <button type="button" onClick={() => togli(c.id)} title="Togli dal piano"
-                              className="group rounded-lg bg-[#0f8a6a] text-white font-bold px-4 py-2.5 inline-flex items-center gap-2 min-w-[160px] justify-center">
+                              className="group rounded-lg bg-[#0b7a5e] text-white font-bold px-4 py-2.5 inline-flex items-center gap-2 min-w-[160px] justify-center">
                               <span className="group-hover:hidden inline-flex items-center gap-2">Aggiunto <Check className="w-5 h-5" /></span>
                               <span className="hidden group-hover:inline-flex items-center gap-2">Togli <X className="w-5 h-5" /></span>
                             </button>
                           ) : (
                             <button type="button" onClick={() => aggiungi(c.id)}
-                              className="rounded-lg border-2 border-gray-900 bg-white font-bold px-4 py-2 min-w-[160px] hover:bg-[#e3f7ec] hover:border-[#0f8a6a] transition-colors">
+                              className="rounded-lg border-2 border-gray-900 bg-white font-bold px-4 py-2 min-w-[160px] hover:bg-[#e3f7ec] hover:border-[#0b7a5e] transition-colors">
                               + Aggiungi al piano
                             </button>
                           )}
@@ -488,7 +488,7 @@ export default function FormazioneFinanziata() {
                 </label>
                 {invio.stato === 'errore' && <p role="alert" className="mt-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">{invio.messaggio}</p>}
                 <button type="submit" disabled={invio.stato === 'invio'}
-                  className="mt-6 w-full rounded-xl bg-[#0f8a6a] text-white font-bold text-lg py-4 hover:bg-[#0c7458] disabled:opacity-60 transition-colors">
+                  className="mt-6 w-full rounded-xl bg-[#0b7a5e] text-white font-bold text-lg py-4 hover:bg-[#09634c] disabled:opacity-60 transition-colors">
                   {invio.stato === 'invio' ? 'Invio in corso…' : 'Invia la richiesta'}
                 </button>
               </form>
@@ -498,7 +498,7 @@ export default function FormazioneFinanziata() {
 
           {passo === 3 && (
             <motion.div initial={{ scale: 0.97, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="max-w-2xl mx-auto bg-[#0f2742] text-white rounded-3xl p-10 text-center">
-              <div className="mx-auto mb-6 w-20 h-20 rounded-full bg-[#0f8a6a] text-white flex items-center justify-center"><CheckCircle2 className="w-10 h-10" /></div>
+              <div className="mx-auto mb-6 w-20 h-20 rounded-full bg-[#0b7a5e] text-white flex items-center justify-center"><CheckCircle2 className="w-10 h-10" /></div>
               <h2 className="text-3xl font-bold mb-3">Richiesta inviata!</h2>
               <p className="text-lg text-gray-200">Riferimento <strong className="text-[#86efb4]">{invio.riferimento}</strong></p>
               <p className="text-gray-300 mt-4 leading-relaxed">
@@ -554,7 +554,7 @@ export default function FormazioneFinanziata() {
               <span className="font-bold">{selezione.length} {selezione.length === 1 ? 'corso' : 'corsi'} · {totPartecipanti} part.</span>
               <span className="block text-xs text-[#86efb4] underline">Vedi il piano</span>
             </button>
-            <button type="button" onClick={vaiAiDati} className="rounded-lg bg-[#0f8a6a] text-white font-bold px-4 py-2.5 text-sm">Prosegui</button>
+            <button type="button" onClick={vaiAiDati} className="rounded-lg bg-[#0b7a5e] text-white font-bold px-4 py-2.5 text-sm">Prosegui</button>
           </div>
         </div>
       )}

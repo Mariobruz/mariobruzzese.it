@@ -12,7 +12,7 @@ import ContactModal from '../components/ContactModal';
  * alla rendicontazione. Stessa impaginazione delle pagine Per le aziende,
  * Per i professionisti ed E-learning 81/08.
  */
-const BTN_VERDE = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f8a6a] text-white font-bold hover:bg-[#0c7458] transition-colors';
+const BTN_VERDE = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#0b7a5e] text-white font-bold hover:bg-[#09634c] transition-colors';
 
 const SERVIZI = [
   { icona: Layers, titolo: 'Fondi interprofessionali', testo: 'Verifichiamo il fondo a cui aderisce la tua azienda e valutiamo gli strumenti disponibili per finanziare la formazione.' },
@@ -63,11 +63,11 @@ const Services = () => {
       {/* ------------------------------------------------ come possiamo aiutarti */}
       <section className="max-w-6xl mx-auto px-6 py-14">
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Come possiamo aiutarti</h2>
-        <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+        <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SERVIZI.map((s) => (
             <div key={s.titolo} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0f8a6a]"><s.icona className="w-7 h-7" /></span>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0b7a5e]"><s.icona className="w-7 h-7" /></span>
               <h3 className="mt-4 text-2xl font-bold text-gray-900 leading-tight">{s.titolo}</h3>
               <p className="mt-2 text-gray-700 leading-relaxed">{s.testo}</p>
             </div>
@@ -75,7 +75,7 @@ const Services = () => {
         </div>
         <p className="mt-8 text-center text-gray-700">
           Sei un consulente, uno studio o un’agenzia?{' '}
-          <Link to="/professionisti" className="inline-flex items-center gap-1.5 font-bold text-[#0f8a6a] underline underline-offset-4 hover:text-[#0b5e48]">
+          <Link to="/professionisti" className="inline-flex items-center gap-1.5 font-bold text-[#0b7a5e] underline underline-offset-4 hover:text-[#0b5e48]">
             Scopri la formula per i professionisti <ArrowRight className="w-4 h-4" />
           </Link>
         </p>
@@ -85,7 +85,7 @@ const Services = () => {
       <section className="bg-[#eef8f2] py-14">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Come lavoriamo insieme</h2>
-          <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+          <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
           <p className="mt-4 text-lg text-gray-700 max-w-3xl">
             Gestione completa chiavi in mano: non dovrai preoccuparti di nulla. Ci occupiamo di ogni aspetto del processo, dalla prima analisi
             fino alla rendicontazione finale.
@@ -93,12 +93,12 @@ const Services = () => {
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {PASSI.map((p, i) => (
               <li key={p.titolo} className="relative flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f8a6a] text-white font-bold text-lg">{i + 1}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0b7a5e] text-white font-bold text-lg">{i + 1}</span>
                 <div className="md:pr-8">
                   <h3 className="text-xl font-bold text-gray-900">{p.titolo}</h3>
                   <p className="mt-1 text-gray-700 leading-relaxed">{p.testo}</p>
                 </div>
-                {i < PASSI.length - 1 && <ArrowRight className="hidden md:block absolute right-0 top-2 w-5 h-5 text-[#0f8a6a]" aria-hidden="true" />}
+                {i < PASSI.length - 1 && <ArrowRight className="hidden md:block absolute right-0 top-2 w-5 h-5 text-[#0b7a5e]" aria-hidden="true" />}
               </li>
             ))}
           </ol>
@@ -111,12 +111,12 @@ const Services = () => {
           { icona: BookOpen, titolo: 'Formazione finanziata', testo: 'Scopri le aree formative e le soluzioni attivabili tramite i fondi interprofessionali.', link: '/formazione-finanziata', azione: 'Esplora il catalogo' },
           { icona: HardHat, titolo: 'E-learning 81/08', testo: 'Organizziamo i corsi sulla sicurezza sul lavoro obbligatori per la tua azienda.', link: '/corsi-sicurezza', azione: 'Vedi i corsi' },
         ].map((c) => (
-          <Link key={c.titolo} to={c.link} className="group flex gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-[#0f8a6a] hover:shadow-md transition">
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0f8a6a]"><c.icona className="w-8 h-8" /></span>
+          <Link key={c.titolo} to={c.link} className="group flex gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-[#0b7a5e] hover:shadow-md transition">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#e3f7ec] text-[#0b7a5e]"><c.icona className="w-8 h-8" /></span>
             <span>
               <h3 className="text-2xl font-bold text-gray-900">{c.titolo}</h3>
               <span className="mt-1 block text-gray-700">{c.testo}</span>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-bold text-[#0f8a6a] underline underline-offset-4 group-hover:text-[#0b5e48]">
+              <span className="mt-3 inline-flex items-center gap-1.5 font-bold text-[#0b7a5e] underline underline-offset-4 group-hover:text-[#0b5e48]">
                 {c.azione} <ArrowRight className="w-4 h-4" />
               </span>
             </span>

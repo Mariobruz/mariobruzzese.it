@@ -47,12 +47,14 @@ const Header = () => {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex h-[88px] items-center justify-between">
-          <Link to="/" aria-label="MB Consulting, vai alla home" className="flex items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f8a6a]">
+          <Link to="/" aria-label="MB Consulting, vai alla home" className="flex items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b7a5e]">
             <motion.img
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.3 }}
-              src={process.env.PUBLIC_URL + "/logo.png"}
+              src={process.env.PUBLIC_URL + "/logo-mb.webp"}
               alt="MB Consulting"
+              width="72"
+              height="72"
               className="h-[72px] w-auto"
             />
           </Link>
@@ -68,7 +70,7 @@ const Header = () => {
                 <Link
                   to={link.path}
                   aria-current={attiva(link.path) ? 'page' : undefined}
-                  className={`relative inline-block py-1 text-[15px] transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f8a6a] focus-visible:ring-offset-4 ${
+                  className={`relative inline-block py-1 text-[15px] transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b7a5e] focus-visible:ring-offset-4 ${
                     attiva(link.path)
                       ? 'font-bold text-[#0f2742]'
                       : 'font-medium text-[#0f2742]/80 hover:text-[#0f2742]'
@@ -76,7 +78,7 @@ const Header = () => {
                 >
                   {link.name}
                   <motion.span
-                    className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-[#0f8a6a]"
+                    className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-[#0b7a5e]"
                     initial={{ width: 0 }}
                     animate={{ width: attiva(link.path) ? '100%' : 0 }}
                     whileHover={{ width: '100%' }}
@@ -96,7 +98,7 @@ const Header = () => {
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 onClick={scrollToContact}
-                className="h-11 rounded-lg bg-[#0f8a6a] px-6 text-[15px] font-bold text-white shadow-md shadow-[#0f8a6a]/25 hover:bg-[#0c7458] hover:shadow-lg transition-all duration-300"
+                className="h-11 rounded-lg bg-[#0b7a5e] px-6 text-[15px] font-bold text-white shadow-md shadow-[#0b7a5e]/25 hover:bg-[#09634c] hover:shadow-lg transition-all duration-300"
               >
                 Contattaci
               </Button>
@@ -160,7 +162,7 @@ const Header = () => {
                         aria-current={attiva(link.path) ? 'page' : undefined}
                         className={`block border-l-[3px] py-1 pl-3 text-base transition-colors ${
                           attiva(link.path)
-                            ? 'border-[#0f8a6a] font-bold text-[#0f2742]'
+                            ? 'border-[#0b7a5e] font-bold text-[#0f2742]'
                             : 'border-transparent font-medium text-[#0f2742]/80'
                         }`}
                       >
@@ -170,7 +172,7 @@ const Header = () => {
                   ))}
                   <Button
                     onClick={scrollToContact}
-                    className="h-11 w-full rounded-lg bg-[#0f8a6a] text-base font-bold text-white shadow-md shadow-[#0f8a6a]/25 hover:bg-[#0c7458]"
+                    className="h-11 w-full rounded-lg bg-[#0b7a5e] text-base font-bold text-white shadow-md shadow-[#0b7a5e]/25 hover:bg-[#09634c]"
                   >
                     Contattaci
                   </Button>

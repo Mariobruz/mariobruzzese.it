@@ -296,7 +296,7 @@ export default function CorsiSicurezza() {
                   </div>
                 </dl>
                 <p className="mt-4 text-sm">
-                  <Link to="/durata-scadenza-corsi-sicurezza" className="font-semibold text-[#0b5e48] underline hover:text-[#0f8a6a]">
+                  <Link to="/durata-scadenza-corsi-sicurezza" className="font-semibold text-[#0b5e48] underline hover:text-[#0b7a5e]">
                     Durate e scadenze di tutti i corsi
                   </Link>
                 </p>
@@ -306,7 +306,7 @@ export default function CorsiSicurezza() {
             {dettaglio.programma.length > 0 && (
               <section className="mt-10">
                 <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Programma del corso</h2>
-                <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+                <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
                 <p className="mt-3 text-sm text-gray-500">Contenuti minimi previsti dalla normativa.</p>
                 <div className="mt-5 space-y-3 text-gray-700 leading-relaxed">
                   {dettaglio.programma.map((riga, i) => (
@@ -316,7 +316,7 @@ export default function CorsiSicurezza() {
               </section>
             )}
 
-            <div className="mt-10 rounded-2xl border-2 border-[#0f8a6a] bg-[#f6fbf8] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="mt-10 rounded-2xl border-2 border-[#0b7a5e] bg-[#f6fbf8] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <p className="font-bold text-gray-900">{dettaglio.titolo} · {dettaglio.ore} ore</p>
                 <p className="text-sm text-gray-600">100% online, attestato con QR code. {dettaglio.prezzo}&nbsp;€ a partecipante.</p>
@@ -328,7 +328,7 @@ export default function CorsiSicurezza() {
 
             <section className="mt-12">
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Domande frequenti</h2>
-              <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+              <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
               <div className="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200">
                 {faqCorso(dettaglio, scad).map((x) => (
                   <details key={x.d} className="group px-5">
@@ -345,15 +345,15 @@ export default function CorsiSicurezza() {
             {dettaglio.correlati.length > 0 && (
               <section className="mt-12">
                 <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Altri corsi della stessa area</h2>
-                <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+                <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
                 <ul className="mt-6 grid sm:grid-cols-2 gap-3">
                   {dettaglio.correlati.map((x) => {
                     const IconaX = iconaCorso({ ...x, categoria: dettaglio.categoria, aggiornamento: /aggiornamento/i.test(x.titolo) });
                     return (
                       <li key={x.id}>
                         <Link to={`${BASE}/${x.id}`}
-                          className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm hover:border-[#0f8a6a] transition-colors">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e3f7ec] text-[#0f8a6a]"><IconaX className="w-5 h-5" /></span>
+                          className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm hover:border-[#0b7a5e] transition-colors">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e3f7ec] text-[#0b7a5e]"><IconaX className="w-5 h-5" /></span>
                           <span className="flex-1 font-semibold text-gray-900 leading-snug">{x.titolo}</span>
                           <span className="text-sm text-gray-500 whitespace-nowrap">{x.ore} ore · {x.prezzo}&nbsp;€</span>
                         </Link>
@@ -376,7 +376,7 @@ export default function CorsiSicurezza() {
           {/* ------------------------------------------------ riquadro acquisto */}
           <aside className="lg:sticky lg:top-32 order-first lg:order-none rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
             {dettaglio.lancio && (
-              <p className="inline-block text-xs font-bold uppercase tracking-wide text-white bg-[#0f8a6a] rounded px-2.5 py-1 mb-2">
+              <p className="inline-block text-xs font-bold uppercase tracking-wide text-white bg-[#0b7a5e] rounded px-2.5 py-1 mb-2">
                 Prezzo di lancio · fino al 31 ottobre
               </p>
             )}
@@ -387,9 +387,9 @@ export default function CorsiSicurezza() {
               Corso a pagamento, non coperto dai fondi interprofessionali.
             </p>
             <ul className="mt-4 space-y-2 text-sm text-gray-700">
-              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0f8a6a]" /> {dettaglio.ore} ore in e-learning, quando vuoi</li>
-              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0f8a6a]" /> Credenziali entro 24 ore lavorative</li>
-              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0f8a6a]" /> Attestato verificabile con QR code</li>
+              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0b7a5e]" /> {dettaglio.ore} ore in e-learning, quando vuoi</li>
+              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0b7a5e]" /> Credenziali entro 24 ore lavorative</li>
+              <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-[#0b7a5e]" /> Attestato verificabile con QR code</li>
             </ul>
             <div ref={ctaPrincipale} className="mt-5">
               <button type="button" onClick={() => setIscrizione(dettaglio)} className={`${BTN_VERDE} w-full text-lg py-3.5`}>
@@ -482,7 +482,7 @@ export default function CorsiSicurezza() {
             <strong>Corsi a pagamento.</strong> I corsi E-learning 81/08 si acquistano online al prezzo indicato e
             {' '}<strong>non sono coperti dai fondi interprofessionali</strong>.
           </p>
-          <Link to="/formazione-finanziata" className="inline-flex shrink-0 items-center gap-1.5 font-bold text-[#0b5e48] underline underline-offset-4 hover:text-[#0f8a6a]">
+          <Link to="/formazione-finanziata" className="inline-flex shrink-0 items-center gap-1.5 font-bold text-[#0b5e48] underline underline-offset-4 hover:text-[#0b7a5e]">
             Cerchi la formazione finanziata? <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
@@ -496,7 +496,7 @@ export default function CorsiSicurezza() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
             <input type="search" value={cerca} onChange={(e) => setCerca(e.target.value)} aria-label="Cerca un corso"
               placeholder="Cerca un corso (es. formazione generale, RSPP, HACCP…)"
-              className="w-full rounded-xl border-2 border-gray-200 bg-white pl-12 pr-4 py-3.5 text-gray-900 focus:border-[#0f8a6a] focus:outline-none" />
+              className="w-full rounded-xl border-2 border-gray-200 bg-white pl-12 pr-4 py-3.5 text-gray-900 focus:border-[#0b7a5e] focus:outline-none" />
           </label>
           <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Categorie di corsi">
             {categorieVisibili.map((cat) => {
@@ -504,7 +504,7 @@ export default function CorsiSicurezza() {
               return (
                 <button key={cat.id} type="button" role="tab" aria-selected={attiva}
                   onClick={() => { setCategoriaAttiva(cat.id); setCerca(''); setTuttiVisibili(false); }}
-                  className={`rounded-lg border-2 px-4 py-2 text-sm font-bold transition-colors ${attiva ? 'border-[#0f8a6a] bg-[#0f8a6a] text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-[#0f8a6a]'}`}>
+                  className={`rounded-lg border-2 px-4 py-2 text-sm font-bold transition-colors ${attiva ? 'border-[#0b7a5e] bg-[#0b7a5e] text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-[#0b7a5e]'}`}>
                   {cat.nome}
                 </button>
               );
@@ -530,9 +530,9 @@ export default function CorsiSicurezza() {
           {elencoMostrato.map((corso) => {
             const Icona = iconaCorso(corso);
             return (
-              <article key={corso.id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-[#0f8a6a]/40 transition">
+              <article key={corso.id} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-[#0b7a5e]/40 transition">
                 <div className="flex gap-4">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0f8a6a]"><Icona className="w-7 h-7" /></span>
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0b7a5e]"><Icona className="w-7 h-7" /></span>
                   <div className="min-w-0">
                     <h3 className="text-xl font-bold text-gray-900 leading-snug">
                       <Link to={`${BASE}/${corso.id}`} className="hover:underline">{corso.titolo}</Link>
@@ -548,13 +548,13 @@ export default function CorsiSicurezza() {
                     <span className="inline-flex items-start gap-1.5">
                       <Tag className="w-4 h-4 mt-1 text-gray-700" />
                       <span>
-                        {corso.lancio && <span className="block text-[10px] font-bold uppercase tracking-wide text-[#0f8a6a]">Prezzo di lancio · fino al 31 ottobre</span>}
+                        {corso.lancio && <span className="block text-[10px] font-bold uppercase tracking-wide text-[#0b7a5e]">Prezzo di lancio · fino al 31 ottobre</span>}
                         <span className="block text-lg font-bold text-gray-900 leading-none">{corso.prezzo}&nbsp;€</span>
                         <span className="block whitespace-nowrap text-[11px] leading-tight text-gray-500">per partecipante<br />IVA inclusa</span>
                       </span>
                     </span>
                     <Link to={`${BASE}/${corso.id}`} aria-label={`Vedi il corso: ${corso.titolo}`}
-                      className="ml-auto shrink-0 rounded-lg bg-[#0f8a6a] px-3.5 py-2 text-sm font-bold text-white hover:bg-[#0c7458] transition-colors">
+                      className="ml-auto shrink-0 rounded-lg bg-[#0b7a5e] px-3.5 py-2 text-sm font-bold text-white hover:bg-[#09634c] transition-colors">
                       Vedi il corso
                     </Link>
                   </div>
@@ -566,7 +566,7 @@ export default function CorsiSicurezza() {
         {!cerca && elenco.length > LIMITE && (
           <div className="mt-8 text-center">
             <button type="button" onClick={() => setTuttiVisibili(!tuttiVisibili)}
-              className="inline-flex items-center gap-2 font-bold text-[#0f8a6a] underline underline-offset-4 hover:text-[#0b5e48]">
+              className="inline-flex items-center gap-2 font-bold text-[#0b7a5e] underline underline-offset-4 hover:text-[#0b5e48]">
               {tuttiVisibili ? 'Mostra meno corsi' : `Mostra tutti i ${(TITOLO_CATEGORIA[categoriaAttiva] || 'corsi').replace(/^Corsi /, 'corsi ')} (${elenco.length})`}
               <ArrowRight className={`w-4 h-4 transition-transform ${tuttiVisibili ? '-rotate-90' : ''}`} />
             </button>
@@ -579,13 +579,13 @@ export default function CorsiSicurezza() {
         <div className="grid gap-5 md:grid-cols-3">
           {VANTAGGI.map((v) => (
             <div key={v.titolo} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0f8a6a]"><v.icona className="w-6 h-6" /></span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e3f7ec] text-[#0b7a5e]"><v.icona className="w-6 h-6" /></span>
               <h3 className="mt-4 text-xl font-bold text-gray-900">{v.titolo}</h3>
               <p className="mt-2 text-gray-700 leading-relaxed">{v.testo}</p>
             </div>
           ))}
         </div>
-        <div className="mt-8 border-l-4 border-[#0f8a6a] bg-[#f6fbf8] rounded-r-xl px-6 py-5 text-[15px] text-gray-700 leading-relaxed">
+        <div className="mt-8 border-l-4 border-[#0b7a5e] bg-[#f6fbf8] rounded-r-xl px-6 py-5 text-[15px] text-gray-700 leading-relaxed">
           <p>
             I percorsi sono realizzati in convenzione con O.P.N. Italia Lavoro, in conformità al <strong>D.Lgs. 9 aprile 2008 n. 81</strong>
             {' '}e all’<strong>{ACCORDO}</strong>, pubblicato in Gazzetta Ufficiale n. 119 del 24 maggio 2025.
@@ -601,11 +601,11 @@ export default function CorsiSicurezza() {
       <section className="bg-[#eef8f2] py-14">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Come funziona l’iscrizione</h2>
-          <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+          <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
           <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PASSI.map((p, i) => (
               <li key={p.titolo} className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f8a6a] text-white font-bold text-lg">{i + 1}</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0b7a5e] text-white font-bold text-lg">{i + 1}</span>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 leading-snug">{p.titolo}</h3>
                   <p className="mt-1 text-gray-700 leading-relaxed">{p.testo}</p>
@@ -619,7 +619,7 @@ export default function CorsiSicurezza() {
       {/* ------------------------------------------------ modalità e attestati */}
       <section className="max-w-6xl mx-auto px-6 py-14">
         <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Modalità e attestati</h2>
-        <div className="mt-2 h-1 w-14 rounded bg-[#0f8a6a]" />
+        <div className="mt-2 h-1 w-14 rounded bg-[#0b7a5e]" />
         <div className="mt-8 divide-y divide-gray-200 rounded-xl border border-gray-200">
           {DOMANDE.map((d) => (
             <details key={d.domanda} className="group px-5">
@@ -640,14 +640,14 @@ export default function CorsiSicurezza() {
               lavoratori. Nell’altra pagina, durata e scadenza di ogni corso secondo l’Accordo Stato-Regioni 2025.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/codice-ateco-livello-di-rischio" className="rounded-lg border-2 border-[#0f8a6a] px-4 py-2 font-bold text-[#0b5e48] hover:bg-[#e3f7ec]">Il mio codice ATECO</Link>
-              <Link to="/durata-scadenza-corsi-sicurezza" className="rounded-lg border-2 border-[#0f8a6a] px-4 py-2 font-bold text-[#0b5e48] hover:bg-[#e3f7ec]">Durate e scadenze</Link>
+              <Link to="/codice-ateco-livello-di-rischio" className="rounded-lg border-2 border-[#0b7a5e] px-4 py-2 font-bold text-[#0b5e48] hover:bg-[#e3f7ec]">Il mio codice ATECO</Link>
+              <Link to="/durata-scadenza-corsi-sicurezza" className="rounded-lg border-2 border-[#0b7a5e] px-4 py-2 font-bold text-[#0b5e48] hover:bg-[#e3f7ec]">Durate e scadenze</Link>
             </div>
           </div>
           <div className="rounded-2xl border border-gray-200 p-6">
             <h3 className="text-xl font-bold text-gray-900">Hai un’azienda in Calabria?</h3>
             <p className="mt-2 text-gray-700">I corsi più richiesti dalle aziende calabresi, dal turismo all’HACCP, in una pagina dedicata.</p>
-            <Link to="/corsi-sicurezza-calabria" className="mt-4 inline-flex items-center gap-2 font-bold text-[#0f8a6a] hover:text-[#0b5e48]">Corsi di sicurezza online per le aziende calabresi <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/corsi-sicurezza-calabria" className="mt-4 inline-flex items-center gap-2 font-bold text-[#0b7a5e] hover:text-[#0b5e48]">Corsi di sicurezza online per le aziende calabresi <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
 

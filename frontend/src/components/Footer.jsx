@@ -42,7 +42,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.1fr_1.2fr] gap-10 lg:gap-12">
           <div>
             <Link to="/" aria-label="MB Consulting, torna alla home" className="inline-block rounded-xl bg-white p-2.5">
-              <img src={process.env.PUBLIC_URL + '/logo.png'} alt="MB Consulting" className="h-24 w-auto" />
+              <img src={process.env.PUBLIC_URL + '/logo-mb.webp'} alt="MB Consulting" width="96" height="96" loading="lazy" className="h-24 w-auto" />
             </Link>
             <p className="mt-5 text-[15px] text-gray-300 leading-relaxed max-w-xs">
               Gestiamo completamente il processo di formazione finanziata tramite fondi interprofessionali.
