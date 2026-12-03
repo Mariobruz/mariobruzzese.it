@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { eventoContatto } from '../tracciamento';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
@@ -70,6 +71,7 @@ const ContactModal = ({ isOpen, onClose, source = 'other' }) => {
       });
 
       if (response.ok) {
+        eventoContatto('contatto', { origine: source });
         toast({
           title: "Richiesta Inviata!",
           description: "Richiesta inviata con successo. Ti contatteremo presto!",

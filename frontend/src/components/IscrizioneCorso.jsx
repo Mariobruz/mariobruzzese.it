@@ -15,6 +15,7 @@ import {
 } from '../lib/validazione';
 import { province, regioneDiProvincia } from '../data/province';
 import { ricordaAcquistoInCorso, tracciaAcquisto } from '../googleAds';
+import { articolo, articoliDaPartecipanti, eventoInizioIscrizione } from '../tracciamento';
 import { leggiProvenienza } from '../provenienza';
 import { corsiPubblicabili } from '../data/corsiSicurezza';
 import { applicaSconto, codiceIniziale, normalizza, prezzoTesto, verificaCodice } from '../codiceSconto';
@@ -165,6 +166,11 @@ export default function IscrizioneCorso({ corso, onIndietro }) {
       setStatoCodice('errore');
     }
   };
+
+  // apertura del modulo: evento "inizio iscrizione" per Tag Manager
+  useEffect(() => {
+    eventoInizioIscrizione([articolo(corso)]);
+  }, [corso]);
 
   // codice arrivato dal link del consulente: si verifica subito
   useEffect(() => {
@@ -319,11 +325,11 @@ export default function IscrizioneCorso({ corso, onIndietro }) {
       const dati = await risposta.json();
       if (metodoPagamento === 'carta') {
         if (!dati.checkoutUrl) throw new Error('risposta senza link di pagamento');
-        ricordaAcquistoInCorso({ valore: totale, riferimento: dati.riferimento || '' });
+        ricordaAcquistoInCorso({ valore: totale, riferimento: dati.riferimento || '', articoli: articoliDaPartecipanti(partecipanti, corsoDi, prezzoDi), coupon: sconto ? sconto.codice : undefined });
         window.location.href = dati.checkoutUrl;
         return;
       }
-      tracciaAcquisto({ valore: totale, riferimento: dati.riferimento || '' });
+      tracciaAcquisto({ valore: totale, riferimento: dati.riferimento || '', articoli: articoliDaPartecipanti(partecipanti, corsoDi, prezzoDi), coupon: sconto ? sconto.codice : undefined, metodo: metodoPagamento });
       setEsito({ riferimento: dati.riferimento || '', email: fatturazione.email });
     } catch (err) {
       // il token anti-bot vale una volta sola: se l'invio fallisce ne serve uno nuovo

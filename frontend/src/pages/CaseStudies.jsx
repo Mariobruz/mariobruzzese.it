@@ -6,6 +6,7 @@ import {
   User, UtensilsCrossed, Award,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { eventoContatto } from '../tracciamento';
 import { WhatsAppFisso } from '../components/WhatsApp';
 
 /**
@@ -183,6 +184,7 @@ function ModuloContatto({ settore, setSettore, campoRef }) {
       });
       if (!r.ok) throw new Error();
       setStato({ fase: 'inviato', messaggio: '' });
+      eventoContatto('professionisti', { settore: settore || '' });
       setDati(vuoto);
     } catch {
       setStato({ fase: 'errore', messaggio: 'Invio non riuscito. Riprova o scrivici su WhatsApp.' });

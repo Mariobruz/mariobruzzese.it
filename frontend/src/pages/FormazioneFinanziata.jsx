@@ -7,6 +7,7 @@ import {
   Settings, ShieldCheck, Sparkles, TrendingUp, Users, X,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { eventoContatto } from '../tracciamento';
 import { BTN_VERDE } from '../components/stile';
 import { WhatsAppFisso } from '../components/WhatsApp';
 import { CORSI_FINANZIATI, TEMI_FINANZIATI } from '../data/catalogoFinanziato';
@@ -198,6 +199,7 @@ export default function FormazioneFinanziata() {
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.errore || 'Invio non riuscito: riprova fra poco.');
       setInvio({ stato: 'fatto', messaggio: '', riferimento: d.riferimento });
+      eventoContatto('formazione_finanziata', { riferimento: d.riferimento || '', corsi_richiesti: selezione.length, partecipanti_totali: selezione.reduce((s, c) => s + (Number(scelti[c.id]) || 0), 0) });
       setPasso(3);
       setTimeout(() => scorri('catalogo'), 30);
     } catch (err) {
