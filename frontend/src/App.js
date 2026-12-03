@@ -18,6 +18,8 @@ const Privacy = lazy(() => import("@/pages/Privacy"));
 const Consulenti = lazy(() => import("@/pages/Consulenti"));
 const CorsiCalabria = lazy(() => import("@/pages/CorsiCalabria"));
 const FormazioneFinanziata = lazy(() => import("@/pages/FormazioneFinanziata"));
+const GuideIndice = lazy(() => import("@/pages/GuideIndice"));
+const GuidaPagina = lazy(() => import("@/pages/GuidaPagina"));
 
 function App() {
   return (
@@ -45,6 +47,8 @@ function App() {
           <Route path="/consulenti" element={<Consulenti />} />
           <Route path="/corsi-sicurezza-calabria" element={<CorsiCalabria />} />
           <Route path="/formazione-finanziata" element={<FormazioneFinanziata />} />
+          <Route path="/guide" element={<GuideIndice />} />
+          <Route path="/guide/:slug" element={<GuidaPagina />} />
         </Routes>
         </Suspense>
         <Footer />

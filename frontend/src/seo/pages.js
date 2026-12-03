@@ -6,6 +6,7 @@
 const SITE = 'MB Consulting';
 const BASE = 'https://www.mariobruzzese.it';
 const OG_IMG = `${BASE}/og-image.png`;
+const G = require('./guide');
 
 const organization = {
   '@context': 'https://schema.org',
@@ -358,5 +359,61 @@ const pages = [
     `,
   },
 ];
+
+// ------------------------------------------------ guide (testi in seo/guide.js)
+pages.push({
+  slug: 'guide',
+  title: `Guide su Fondi Interprofessionali e Formazione | ${SITE}`,
+  description:
+    'Guide pratiche su fondi interprofessionali, FonARCom, cambio di fondo e formazione sulla sicurezza: regole, scadenze e come usare le risorse.',
+  priority: '0.7',
+  changefreq: 'monthly',
+  schema: [breadcrumb('Guide', `${BASE}/guide`)],
+  noscript:
+    '<h1>Guide sulla formazione finanziata</h1>' +
+    '<p>Come funzionano i fondi interprofessionali, come usare le risorse che la tua azienda versa già e cosa sapere prima di cambiare fondo.</p><ul>' +
+    G.guide.map((g) => `<li><a href="${BASE}/guide/${g.slug}">${G.inlineHtml(g.titolo)}</a> — ${G.inlineHtml(g.breve)}</li>`).join('') +
+    G.strumenti.map((x) => `<li><a href="${BASE}${x.link}">${G.inlineHtml(x.titolo)}</a> — ${G.inlineHtml(x.breve)}</li>`).join('') +
+    '</ul>',
+});
+const testo = (s) => String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[(.+?)\]\([^)]*\)/g, '$1');
+G.guide.forEach((g) => {
+  const url = `${BASE}/guide/${g.slug}`;
+  pages.push({
+    slug: `guide/${g.slug}`,
+    title: `${g.titoloSeo} | ${SITE}`,
+    description: g.descrizione,
+    priority: '0.7',
+    changefreq: 'monthly',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Guide', item: `${BASE}/guide` },
+          { '@type': 'ListItem', position: 3, name: g.titolo, item: url },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: g.titolo,
+        description: g.descrizione,
+        inLanguage: 'it-IT',
+        dateModified: '2026-12-03',
+        mainEntityOfPage: url,
+        author: { '@type': 'Person', name: 'Mario Bruzzese' },
+        publisher: { '@type': 'Organization', name: 'MB Consulting', logo: { '@type': 'ImageObject', url: `${BASE}/logo.png` } },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.d, acceptedAnswer: { '@type': 'Answer', text: testo(f.r) } })),
+      },
+    ],
+    noscript: G.guidaHtml(g, BASE),
+  });
+});
 
 module.exports = { SITE, BASE, OG_IMG, pages };

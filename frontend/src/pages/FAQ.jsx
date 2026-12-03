@@ -1,6 +1,7 @@
 import SEOHead from '../components/SEOHead';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
   Accordion,
   AccordionContent,
@@ -74,6 +75,13 @@ const FAQ = () => {
             </motion.div>
           ))}
         </Accordion>
+
+        <p className="-mt-6 mb-16 text-center text-gray-700">
+          Vuoi approfondire? Leggi le guide su{' '}
+          <Link to="/guide/fondi-interprofessionali" className="font-semibold text-[#0b7a5e] underline underline-offset-4">fondi interprofessionali</Link>,{' '}
+          <Link to="/guide/fonarcom" className="font-semibold text-[#0b7a5e] underline underline-offset-4">FonARCom</Link> e{' '}
+          <Link to="/guide/cambiare-fondo-interprofessionale" className="font-semibold text-[#0b7a5e] underline underline-offset-4">cambio di fondo</Link>.
+        </p>
 
         <motion.div
           initial={{ y: 50, opacity: 0, scale: 0.9 }}

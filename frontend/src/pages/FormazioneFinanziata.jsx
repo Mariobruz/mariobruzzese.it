@@ -531,7 +531,7 @@ export default function FormazioneFinanziata() {
         <section className="pt-14 pb-24">
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-5">
             <h2 className="text-4xl font-bold text-[#0f2742]">FAQ</h2>
-            <p className="text-gray-700">Le risposte alle domande più frequenti sulla formazione e sui fondi FonARCom.</p>
+            <p className="text-gray-700">Le risposte alle domande più frequenti sulla formazione e sui fondi FonARCom. Approfondisci nella <Link to="/guide/fonarcom" className="font-semibold text-[#0b7a5e] underline underline-offset-4">guida a FonARCom</Link>.</p>
           </div>
           <div className="space-y-3">
             {DOMANDE.map(([d, r]) => (

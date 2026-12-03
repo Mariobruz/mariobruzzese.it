@@ -139,6 +139,7 @@ const Home = () => {
                 corsi e curiamo la rendicontazione. Scopri <Link to="/servizi" className="font-semibold text-[#0b7a5e] underline underline-offset-4">come lavoriamo</Link>,
                 sfoglia il <Link to="/formazione-finanziata" className="font-semibold text-[#0b7a5e] underline underline-offset-4">catalogo dei corsi finanziabili con FonARCom</Link> o
                 leggi le <Link to="/faq" className="font-semibold text-[#0b7a5e] underline underline-offset-4">domande frequenti sui fondi interprofessionali</Link>.
+                Per approfondire c’è la <Link to="/guide/fondi-interprofessionali" className="font-semibold text-[#0b7a5e] underline underline-offset-4">guida ai fondi interprofessionali</Link>.
               </p>
             </div>
           </div>
