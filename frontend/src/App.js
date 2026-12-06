@@ -1,6 +1,6 @@
 import "@/App.css";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, StaticRouter, Routes, Route, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -21,10 +21,17 @@ const FormazioneFinanziata = lazy(() => import("@/pages/FormazioneFinanziata"));
 const GuideIndice = lazy(() => import("@/pages/GuideIndice"));
 const GuidaPagina = lazy(() => import("@/pages/GuidaPagina"));
 
-function App() {
+/**
+ * Nel browser l'app usa BrowserRouter. Al build (scripts/prerender.js) riceve
+ * `percorso` e usa StaticRouter: così l'HTML di ogni pagina viene generato
+ * dallo stesso codice che poi React aggancia nel browser (hydrate).
+ */
+function App({ percorso }) {
+  const Router = percorso ? StaticRouter : BrowserRouter;
+  const propsRouter = percorso ? { location: percorso } : {};
   return (
     <div className="App">
-      <BrowserRouter>
+      <Router {...propsRouter}>
         <ScrollToTop />
         <Header />
         {/* Le pagine si caricano solo quando servono: il primo caricamento è più leggero */}
@@ -54,7 +61,7 @@ function App() {
         <Footer />
         <Toaster />
         <BannerConsenso />
-      </BrowserRouter>
+      </Router>
     </div>
   );
 }

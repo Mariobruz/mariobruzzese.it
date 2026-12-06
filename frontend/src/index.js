@@ -18,11 +18,16 @@ const app = (
   </React.StrictMode>
 );
 
-// Se la pagina è già stata pre-renderizzata da react-snap, usa hydrateRoot
-// altrimenti usa createRoot per il rendering normale
-if (rootElement.hasChildNodes()) {
+// Le pagine pubbliche arrivano con l'HTML già generato al build (scripts/prerender.js):
+// React lo aggancia con hydrateRoot. Lo fa solo se l'HTML è stato generato per
+// l'indirizzo aperto: un indirizzo sconosciuto passa da 404.html e arriva su
+// index.html, che contiene la Home; in quel caso si riparte da zero.
+const normalizza = (p) => (p || '/').replace(/\/+$/, '') || '/';
+const generatoPer = rootElement.getAttribute('data-prerender');
+if (generatoPer && normalizza(generatoPer) === normalizza(window.location.pathname)) {
   hydrateRoot(rootElement, app);
 } else {
+  rootElement.textContent = '';
   createRoot(rootElement).render(app);
 }
 

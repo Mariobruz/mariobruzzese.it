@@ -83,13 +83,14 @@ export default function CorsiSicurezza() {
   const navigate = useNavigate();
 
   // Ritorno dal pagamento con carta: Stripe rimanda qui con ?iscrizione=ok&rif=...
-  const [ritorno, setRitorno] = useState(() => {
-    if (typeof window === 'undefined') return null;
+  // Letto dopo il primo render: l'HTML generato al build non conosce l'indirizzo
+  // completo, e il primo render nel browser deve coincidere con quello (hydrate).
+  const [ritorno, setRitorno] = useState(null);
+  useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const esito = q.get('iscrizione');
-    if (esito !== 'ok' && esito !== 'annullata') return null;
-    return { esito, riferimento: q.get('rif') || '' };
-  });
+    if (esito === 'ok' || esito === 'annullata') setRitorno({ esito, riferimento: q.get('rif') || '' });
+  }, []);
 
   // Rientro da Stripe con pagamento riuscito: registriamo la conversione Google Ads (se consentita)
   useEffect(() => {
@@ -468,7 +469,7 @@ export default function CorsiSicurezza() {
             </div>
           </motion.div>
           <div className="relative aspect-[16/9] lg:aspect-auto overflow-hidden lg:[clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]">
-            <img src="/img/corsi-sicurezza-hero.webp" fetchpriority="high" decoding="async" alt="Un formatore spiega la sicurezza sul lavoro a un gruppo di partecipanti" width="482" height="275"
+            <img src="/img/corsi-sicurezza-hero.webp" fetchPriority="high" decoding="async" alt="Un formatore spiega la sicurezza sul lavoro a un gruppo di partecipanti" width="482" height="275"
               className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>

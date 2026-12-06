@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { BASE, OG_IMG, pages } = require('../src/seo/pages');
+const { costruisciRender } = require('./ssr-build');
 
 const BUILD = path.join(__dirname, '..', 'build');
 const ok = (m) => console.log(`  \x1b[32m✓\x1b[0m ${m}`);
@@ -30,7 +31,7 @@ const shell = fs.readFileSync(shellPath, 'utf8');
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function render(page) {
+function render(page, contenuto = '') {
   const url = page.canonical || (page.slug ? `${BASE}/${page.slug}` : `${BASE}/`);
   let html = shell;
 
@@ -73,11 +74,13 @@ function render(page) {
     .join('');
   html = html.replace(/<\/head>/i, `${ld}</head>`);
 
-  // contenuto <noscript> specifico della pagina
-  html = html.replace(
-    /<noscript>[\s\S]*?<\/noscript>/i,
-    `<noscript><style>.noscript-seo{font-family:sans-serif;max-width:900px;margin:0 auto;padding:2rem;color:#111}.noscript-seo h1{font-size:2rem;margin-bottom:1rem}.noscript-seo h2{font-size:1.4rem;margin-top:2rem;margin-bottom:.5rem}.noscript-seo p,.noscript-seo li{line-height:1.7}.noscript-seo ul,.noscript-seo ol{padding-left:1.5rem}</style><div class="noscript-seo">${page.noscript.trim()}</div></noscript>`
-  );
+  // la pagina vera, generata da React, dentro #root (vuoto per le pagine dinamiche).
+  // data-prerender dice al browser per quale percorso è stato generato l'HTML:
+  // src/index.js fa hydrate solo se coincide con l'indirizzo aperto.
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  const percorso = page.slug ? `/${page.slug}` : '/';
+  const root = contenuto ? `<div id="root" data-prerender="${esc(percorso)}">${contenuto}</div>` : '<div id="root"></div>';
+  html = html.replace(/<div id="root"><\/div>/, () => root);
 
   return html;
 }
@@ -260,9 +263,22 @@ const iscrizioni = schede.map((p) => ({
   title: `Iscrizione — ${p.title}`,
 }));
 
+// Pagine pubbliche (quelle della sitemap): HTML completo generato da React al build.
+// Le altre (iscrizione, area consulenti) restano dinamiche, con #root vuoto.
+console.log('\n\x1b[1mRender React delle pagine pubbliche\x1b[0m');
+const renderPagina = await costruisciRender();
+const contenuti = new Map();
+for (const page of [...pages, ...schede].filter((p) => !p.noindex)) {
+  const percorso = page.slug ? `/${page.slug}` : '/';
+  const html = await renderPagina(percorso);
+  if (!/<h1[\s>]/.test(html)) throw new Error(`${percorso}: nessun <h1> nell'HTML generato`);
+  contenuti.set(page, html);
+  ok(`${percorso} (${Math.round(html.length / 1024)} kB)`);
+}
+
 console.log('\n\x1b[1mPrerender delle rotte\x1b[0m');
 for (const page of [...pages, ...schede, ...iscrizioni]) {
-  const html = render(page);
+  const html = render(page, contenuti.get(page) || '');
   if (!page.slug) {
     fs.writeFileSync(shellPath, html, 'utf8');
     ok('/ → build/index.html');
