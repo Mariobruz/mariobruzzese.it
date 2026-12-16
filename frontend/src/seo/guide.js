@@ -2,7 +2,8 @@
  * guide.js — contenuti delle guide (formazione finanziata e sicurezza sul lavoro).
  *
  * tema: 'fondi' o 'sicurezza' (decide sezione dell'indice e colonna laterale);
- * corsi: id dei corsi E-learning collegati (solo guide sulla sicurezza).
+ * corsi: id dei corsi E-learning collegati (solo guide sulla sicurezza);
+ * preventivo: testo del messaggio WhatsApp quando il corso si fa solo in presenza.
  *
  * Sorgente unica: la usano sia le pagine React (GuidaPagina, GuideIndice) sia
  * il prerender (pages.js), che mette tutto il testo nell'HTML statico.
@@ -539,6 +540,169 @@ const guide = [
     ],
     correlati: ['rls-rappresentante-lavoratori-sicurezza'],
     corsi: ['rls-32h', 'aggiornamento-rls-fino-50-4h', 'aggiornamento-rls-oltre-50-8h'],
+  },
+  {
+    slug: 'corsi-obbligatori-sicurezza-lavoro',
+    tema: 'sicurezza',
+    titolo: 'Quali sono i corsi obbligatori sulla sicurezza sul lavoro',
+    breve: 'Chi deve fare quale corso, quando va fatto, quante ore servono e cosa rischia l’azienda se manca la formazione.',
+    titoloSeo: 'Corsi Obbligatori Sicurezza sul Lavoro: Quali Sono e Chi Deve Farli',
+    descrizione:
+      'Quali corsi di sicurezza sul lavoro sono obbligatori per lavoratori, preposti, dirigenti, datore di lavoro, RSPP, RLS e addetti emergenze, e quando farli.',
+    intro:
+      'Ogni azienda con almeno un lavoratore deve formarlo sulla sicurezza, e alcune figure hanno un corso tutto loro. Ecco quali sono i corsi obbligatori, quando vanno fatti e cosa rischia chi non li fa, secondo il D.Lgs. 81/2008 e l’Accordo Stato-Regioni 2025.',
+    inBreve: [
+      'Ogni **lavoratore** fa la formazione generale (4 ore) e quella specifica: 4, 8 o 12 ore secondo il rischio.',
+      'Hanno un corso proprio **preposti, dirigenti, datore di lavoro, RSPP e ASPP, RLS** e **addetti alle emergenze**.',
+      'La formazione va fatta all’**assunzione**, al **cambio di mansione** e con **nuove attrezzature** o sostanze, durante l’orario di lavoro e senza costi per il lavoratore.',
+      'Quasi tutti i corsi hanno un **aggiornamento periodico**: ogni 5 anni per i lavoratori, ogni 2 per i preposti, ogni anno per l’RLS.',
+      'Senza formazione il datore di lavoro rischia l’arresto o un’ammenda, **raddoppiata** oltre i 5 lavoratori e **triplicata** oltre i 10.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Da dove nasce l’obbligo',
+        blocchi: [
+          'L’art. 37 del D.Lgs. 81/2008 obbliga il datore di lavoro a garantire a **ciascun lavoratore** una formazione sufficiente e adeguata su salute e sicurezza: concetti generali (rischio, danno, prevenzione, diritti e doveri) e rischi specifici della mansione e del settore. Durata, contenuti e modalità li fissa l’**Accordo Stato-Regioni del 17 aprile 2025**, che dal 24 maggio 2026 si applica senza più periodo transitorio.',
+          'Lo stesso articolo prevede una formazione specifica per **datore di lavoro, dirigenti e preposti** (comma 7), per gli **addetti alle emergenze** (comma 9) e per l’**RLS** (commi 10 e 11).',
+        ],
+      },
+      {
+        titolo: 'I corsi obbligatori, figura per figura',
+        blocchi: [
+          {
+            ul: [
+              '**Lavoratori**: formazione generale di 4 ore, che non scade, più formazione specifica di 4 ore (rischio basso), 8 (medio) o 12 (alto). Aggiornamento di 6 ore ogni 5 anni. Il livello di rischio dipende dal [codice ATECO](/codice-ateco-livello-di-rischio).',
+              '**Preposti**: 12 ore, aggiornamento di 6 ore ogni 2 anni. Chi è e cosa fa lo trovi nella [guida al preposto](/guide/preposto-sicurezza-lavoro).',
+              '**Dirigenti**: 12 ore (più 6 per i cantieri), aggiornamento di 6 ore ogni 5 anni.',
+              '**Datore di lavoro**: 16 ore (più 6 per i cantieri), aggiornamento di 6 ore ogni 5 anni.',
+              '**Datore di lavoro che fa da RSPP**: modulo comune di 8 ore più il modulo del settore, aggiornamento di 8 ore ogni 5 anni.',
+              '**RSPP e ASPP**: modulo A di 28 ore, modulo B e, per l’RSPP, modulo C; aggiornamento di 40 ore (RSPP) o 20 (ASPP) ogni 5 anni.',
+              '**RLS**: 32 ore, aggiornamento ogni anno di 4 ore (fino a 50 lavoratori) o 8 (oltre). Vedi la [guida all’RLS](/guide/rls-rappresentante-lavoratori-sicurezza).',
+              '**Addetti antincendio**: 4, 8 o 16 ore secondo il livello, aggiornamento ogni 5 anni.',
+              '**Addetti al primo soccorso**: 16 ore (aziende del gruppo A) o 12 (gruppi B e C), aggiornamento ogni 3 anni.',
+            ],
+          },
+          'Ci sono poi i corsi legati a rischi o attrezzature particolari (carrelli, ponteggi, spazi confinati, lavori elettrici) e, per chi tocca alimenti, la formazione HACCP, regolata dalle Regioni. Ore, scadenze e modalità di tutti i percorsi sono nella pagina [durata e scadenza dei corsi](/durata-scadenza-corsi-sicurezza).',
+        ],
+      },
+      {
+        titolo: 'Quando va fatta la formazione',
+        blocchi: [
+          'La formazione e l’eventuale addestramento si fanno (art. 37, comma 4):',
+          {
+            ul: [
+              'all’**assunzione**, o all’inizio della somministrazione di lavoro;',
+              'quando il lavoratore viene **trasferito o cambia mansione**;',
+              'nei periodi di **cassa integrazione**;',
+              'quando arrivano **nuove attrezzature, tecnologie o sostanze** pericolose.',
+            ],
+          },
+          'Nei bar, nei ristoranti e nelle imprese turistico-ricettive la formazione dei nuovi assunti va conclusa **entro 30 giorni** dall’inizio del rapporto (regola in vigore dal 31 dicembre 2025). In ogni caso la formazione si svolge durante l’orario di lavoro e non costa nulla al lavoratore.',
+        ],
+      },
+      {
+        titolo: 'Quali corsi si possono fare online',
+        blocchi: [
+          'L’Accordo Stato-Regioni 2025 ammette l’e-learning per la formazione generale, la specifica a rischio basso, l’aggiornamento dei lavoratori, dirigenti e datore di lavoro, il modulo A di RSPP e ASPP e i loro aggiornamenti. Per l’RLS decide il contratto collettivo. Preposti, antincendio e primo soccorso no: si fanno in presenza (per alcuni è ammessa la videoconferenza sincrona).',
+          'Trovi tutti i [corsi di sicurezza sul lavoro online](/corsi-sicurezza), con prezzi e attestato verificabile tramite QR code.',
+        ],
+      },
+      {
+        titolo: 'Cosa rischia l’azienda',
+        blocchi: [
+          'Se un lavoratore, un preposto, un dirigente, un addetto alle emergenze o l’RLS non ha ricevuto la formazione obbligatoria, il datore di lavoro e il dirigente rischiano l’**arresto da due a quattro mesi** o un’**ammenda da 1.708,61 a 7.403,96 euro** (art. 55, comma 5, lettera c).',
+          'Se la violazione riguarda **più di 5 lavoratori** gli importi raddoppiano, **oltre 10** triplicano (art. 55, comma 6-bis). In caso di infortunio, la mancata formazione pesa anche sulla responsabilità del datore di lavoro.',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Quali sono i corsi di sicurezza obbligatori per tutti i dipendenti?', r: 'La formazione generale di 4 ore e la formazione specifica, che dura 4, 8 o 12 ore secondo il livello di rischio dell’attività. Poi l’aggiornamento di 6 ore ogni 5 anni.' },
+      { d: 'Il datore di lavoro deve fare un corso?', r: 'Sì. L’Accordo Stato-Regioni 2025 prevede per il datore di lavoro un corso di 16 ore, con aggiornamento di 6 ore ogni 5 anni. Se fa anche da RSPP, serve il percorso specifico da RSPP.' },
+      { d: 'Quando deve essere formato un nuovo assunto?', r: 'All’assunzione, come prevede l’art. 37 del D.Lgs. 81/2008. Nei pubblici esercizi e nelle imprese turistico-ricettive va conclusa entro 30 giorni dall’assunzione.' },
+      { d: 'Chi paga i corsi di sicurezza?', r: 'Il datore di lavoro. La formazione si svolge durante l’orario di lavoro e non può comportare costi per il lavoratore.' },
+      { d: 'Cosa succede se un dipendente non ha fatto il corso?', r: 'Il datore di lavoro rischia l’arresto da due a quattro mesi o un’ammenda da 1.708,61 a 7.403,96 euro, raddoppiata oltre i 5 lavoratori e triplicata oltre i 10.' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 37 e 55)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['preposto-sicurezza-lavoro', 'rls-rappresentante-lavoratori-sicurezza'],
+    corsi: ['formazione-generale-lavoratori-4h', 'formazione-specifica-rischio-basso-4h', 'datore-di-lavoro-16h', 'dirigenti-12h'],
+  },
+
+  {
+    slug: 'preposto-sicurezza-lavoro',
+    tema: 'sicurezza',
+    titolo: 'Il preposto: chi è, cosa fa e che formazione deve fare',
+    breve: 'Chi è il preposto, perché il datore di lavoro deve individuarlo, quali sono i suoi obblighi e il corso di 12 ore in presenza.',
+    titoloSeo: 'Preposto Sicurezza: Chi è, Obblighi e Corso Obbligatorio',
+    descrizione:
+      'Chi è il preposto per la sicurezza sul lavoro, l’obbligo di individuarlo, i compiti dell’art. 19 D.Lgs. 81/2008 e il corso di 12 ore in presenza.',
+    intro:
+      'Il preposto è la persona che, sul posto di lavoro, controlla che le regole di sicurezza vengano rispettate. Dal 2021 il datore di lavoro deve individuarlo per legge. Ecco chi è, cosa deve fare e quale formazione gli serve.',
+    inBreve: [
+      'Il preposto **sovrintende** al lavoro degli altri e **vigila** che rispettino le regole di sicurezza: per esempio un caposquadra, un capoturno, un responsabile di reparto.',
+      'Il datore di lavoro **deve individuarlo** (art. 18, comma 1, lettera b-bis); i contratti collettivi possono prevedere un compenso.',
+      'Se vede comportamenti pericolosi interviene e, se serve, **interrompe l’attività**.',
+      'Corso di **12 ore** e aggiornamento di **6 ore ogni 2 anni**, **in presenza**: niente e-learning.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Chi è il preposto',
+        blocchi: [
+          'Il D.Lgs. 81/2008 (art. 2) definisce preposto la persona che, per competenze professionali e nei limiti dei poteri ricevuti, **sovrintende** all’attività lavorativa, **garantisce** che le direttive vengano attuate, ne **controlla** la corretta esecuzione da parte dei lavoratori ed esercita un potere di iniziativa.',
+          'Non serve un titolo: conta quello che la persona fa davvero. Caposquadra, capocantiere, capoturno, responsabile di reparto o di negozio sono preposti quando svolgono questi compiti.',
+        ],
+      },
+      {
+        titolo: 'L’obbligo di individuarlo',
+        blocchi: [
+          'Dalla legge 215 del 2021, il datore di lavoro e i dirigenti devono **individuare il preposto o i preposti** che svolgono la vigilanza prevista dall’art. 19 (art. 18, comma 1, lettera b-bis). I contratti e gli accordi collettivi possono stabilire un compenso per questo ruolo, e il preposto non può subire pregiudizi a causa della sua attività.',
+          'Se il preposto non viene individuato, il datore di lavoro e il dirigente rischiano l’arresto da due a quattro mesi o un’ammenda da 1.500 a 6.000 euro (art. 55, comma 5, lettera d).',
+        ],
+      },
+      {
+        titolo: 'Cosa deve fare',
+        blocchi: [
+          'Gli obblighi principali sono nell’art. 19. Il preposto deve:',
+          {
+            ul: [
+              '**vigilare** che ogni lavoratore rispetti obblighi di legge, disposizioni aziendali e uso dei dispositivi di protezione; se vede comportamenti non conformi, **intervenire** e, se l’inosservanza continua, **interrompere l’attività** del lavoratore e informare i superiori;',
+              'fare in modo che solo chi ha ricevuto istruzioni adeguate entri nelle **zone a rischio grave**;',
+              'chiedere il rispetto delle misure di **emergenza** e far abbandonare il posto in caso di pericolo grave e immediato;',
+              'segnalare subito al datore di lavoro o al dirigente le **carenze** di mezzi, attrezzature e dispositivi di protezione e, se necessario, **sospendere** temporaneamente l’attività;',
+              'frequentare i **corsi di formazione** previsti.',
+            ],
+          },
+          'Il preposto che non rispetta questi obblighi rischia a sua volta l’arresto fino a due mesi o un’ammenda da 569,53 a 1.708,61 euro; fino a un mese o da 284,77 a 1.139,08 euro per gli obblighi delle lettere b), d) e g), tra cui la formazione (art. 56).',
+        ],
+      },
+      {
+        titolo: 'La formazione del preposto',
+        blocchi: [
+          {
+            ul: [
+              '**Corso di 12 ore**, previsto dall’Accordo Stato-Regioni 2025.',
+              '**Aggiornamento di 6 ore ogni 2 anni**, e comunque ogni volta che cambiano o nascono nuovi rischi.',
+              '**In presenza**: il D.Lgs. 81/2008 (art. 37, comma 7-ter) chiede che la formazione dei preposti si svolga interamente in presenza. Secondo il quadro dell’Accordo 2025 è ammessa la videoconferenza sincrona, non l’e-learning.',
+            ],
+          },
+          'Se la formazione manca, il datore di lavoro e il dirigente rischiano l’arresto da due a quattro mesi o un’ammenda da 1.708,61 a 7.403,96 euro (art. 55, comma 5, lettera c).',
+          'Il corso per preposti lo organizziamo in presenza presso la tua sede, con docenti qualificati: chiedi un preventivo con il pulsante in questa pagina. Gli altri obblighi formativi dell’azienda sono nella guida ai [corsi obbligatori sulla sicurezza](/guide/corsi-obbligatori-sicurezza-lavoro).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Chi è il preposto nella sicurezza sul lavoro?', r: 'È la persona che sovrintende al lavoro degli altri e vigila che rispettino le regole di sicurezza, con il potere di intervenire: per esempio il caposquadra, il capoturno o il responsabile di reparto.' },
+      { d: 'Il preposto è obbligatorio?', r: 'Sì. Dalla legge 215 del 2021 il datore di lavoro deve individuare il preposto o i preposti che svolgono la vigilanza prevista dall’art. 19 del D.Lgs. 81/2008.' },
+      { d: 'Quante ore dura il corso per preposti?', r: '12 ore, con aggiornamento di 6 ore ogni 2 anni, secondo l’Accordo Stato-Regioni 2025.' },
+      { d: 'Il corso per preposti si può fare online?', r: 'No, non in e-learning. La legge chiede che la formazione dei preposti si svolga in presenza; l’Accordo 2025 ammette la videoconferenza sincrona.' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 2, 18, 19, 37, 55, 56)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['corsi-obbligatori-sicurezza-lavoro', 'rls-rappresentante-lavoratori-sicurezza'],
+    corsi: [],
+    preventivo: 'Ciao, vorrei un preventivo per il corso per preposti in presenza.',
   },
 ];
 

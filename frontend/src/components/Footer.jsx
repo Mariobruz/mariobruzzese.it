@@ -93,6 +93,7 @@ const Footer = () => {
             © {new Date().getFullYear()} MB Consulting di Mario Bruzzese — P. IVA 03504290796
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link to="/chi-siamo" className={LINK}>Chi siamo</Link>
             <Link to="/privacy" className={LINK}>Informativa privacy</Link>
             <Link to="/condizioni-vendita" className={LINK}>Condizioni di vendita</Link>
             <button type="button" onClick={() => impostaConsenso(null)} className={LINK}>Preferenze cookie</button>

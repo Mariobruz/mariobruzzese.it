@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2, ChevronDown } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import ContactModal from '../components/ContactModal';
 import { BTN_VERDE } from '../components/stile';
+import { linkWhatsApp } from '../components/WhatsApp';
 import { AGGIORNATA, guide } from '../seo/guide';
 import { corsiPubblicabili } from '../data/corsiSicurezza';
 
@@ -56,7 +57,10 @@ export default function GuidaPagina() {
           </nav>
           <h1 className="mt-4 max-w-4xl text-4xl sm:text-5xl font-bold leading-[1.1]">{g.titolo}</h1>
           <p className="mt-5 max-w-3xl text-lg sm:text-xl text-gray-100 leading-relaxed">{g.intro}</p>
-          <p className="mt-5 text-sm text-[#86efb4]">Aggiornata a {AGGIORNATA}</p>
+          <p className="mt-5 text-sm text-gray-300">
+            Di <Link to="/chi-siamo" className="font-semibold text-white underline underline-offset-4 hover:text-[#86efb4]">Mario Bruzzese</Link>
+            {' '}· <span className="text-[#86efb4]">Aggiornata a {AGGIORNATA}</span>
+          </p>
         </div>
       </section>
 
@@ -116,8 +120,18 @@ export default function GuidaPagina() {
         <aside className="space-y-6 lg:sticky lg:top-[112px] lg:self-start">
           {sicurezza ? (
             <div className="rounded-2xl bg-[#0f2742] p-6 text-white">
-              <p className="text-xl font-bold">Corsi collegati</p>
-              <p className="mt-2 text-gray-100">E-learning con attestato verificabile tramite QR code.</p>
+              {g.preventivo && corsi.length === 0 ? (
+                <>
+                  <p className="text-xl font-bold">Corso in presenza</p>
+                  <p className="mt-2 text-gray-100">Lo organizziamo presso la tua sede, con docenti qualificati.</p>
+                  <a href={linkWhatsApp(g.preventivo)} target="_blank" rel="noopener noreferrer" className={`${BTN_VERDE} mt-4 w-full px-5 py-3`}>Chiedi un preventivo</a>
+                </>
+              ) : (
+                <>
+                  <p className="text-xl font-bold">Corsi collegati</p>
+                  <p className="mt-2 text-gray-100">E-learning con attestato verificabile tramite QR code.</p>
+                </>
+              )}
               <ul className="mt-4 space-y-3">
                 {corsi.map((c) => (
                   <li key={c.id}>
@@ -166,10 +180,19 @@ export default function GuidaPagina() {
           {sicurezza ? (
             <>
               <h2 className="text-3xl sm:text-4xl font-bold">Ti serve il corso?</h2>
-              <p className="mt-3 text-lg text-gray-100">Lo segui online quando vuoi, con attestato scaricabile dalla piattaforma.</p>
-              <Link to={corsi[0] ? `/corsi-sicurezza/${corsi[0].id}` : '/corsi-sicurezza'} className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>
-                {corsi[0] ? `Vai al corso ${corsi[0].titolo}` : 'Vedi i corsi'}
-              </Link>
+              {g.preventivo && corsi.length === 0 ? (
+                <>
+                  <p className="mt-3 text-lg text-gray-100">Lo organizziamo in presenza presso la tua sede, con docenti qualificati.</p>
+                  <a href={linkWhatsApp(g.preventivo)} target="_blank" rel="noopener noreferrer" className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>Chiedi un preventivo</a>
+                </>
+              ) : (
+                <>
+                  <p className="mt-3 text-lg text-gray-100">Lo segui online quando vuoi, con attestato scaricabile dalla piattaforma.</p>
+                  <Link to={corsi[0] ? `/corsi-sicurezza/${corsi[0].id}` : '/corsi-sicurezza'} className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>
+                    {corsi[0] ? `Vai al corso ${corsi[0].titolo}` : 'Vedi i corsi'}
+                  </Link>
+                </>
+              )}
             </>
           ) : (
             <>

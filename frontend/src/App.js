@@ -20,6 +20,7 @@ const CorsiCalabria = lazy(() => import("@/pages/CorsiCalabria"));
 const FormazioneFinanziata = lazy(() => import("@/pages/FormazioneFinanziata"));
 const GuideIndice = lazy(() => import("@/pages/GuideIndice"));
 const GuidaPagina = lazy(() => import("@/pages/GuidaPagina"));
+const ChiSiamo = lazy(() => import("@/pages/ChiSiamo"));
 
 /**
  * Nel browser l'app usa BrowserRouter. Al build (scripts/prerender.js) riceve
@@ -56,6 +57,7 @@ function App({ percorso }) {
           <Route path="/formazione-finanziata" element={<FormazioneFinanziata />} />
           <Route path="/guide" element={<GuideIndice />} />
           <Route path="/guide/:slug" element={<GuidaPagina />} />
+          <Route path="/chi-siamo" element={<ChiSiamo />} />
         </Routes>
         </Suspense>
         <Footer />

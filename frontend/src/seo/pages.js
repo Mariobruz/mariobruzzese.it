@@ -360,6 +360,27 @@ const pages = [
   },
 ];
 
+// ------------------------------------------------ chi siamo
+pages.push({
+  slug: 'chi-siamo',
+  title: `Chi siamo | ${SITE}`,
+  description:
+    'MB Consulting di Mario Bruzzese: formazione finanziata con i fondi interprofessionali dal 2018 e corsi di sicurezza sul lavoro online e in presenza.',
+  priority: '0.5',
+  changefreq: 'yearly',
+  schema: [
+    breadcrumb('Chi siamo', `${BASE}/chi-siamo`),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      url: `${BASE}/chi-siamo`,
+      name: 'Chi siamo',
+      about: { '@type': 'Organization', name: 'MB Consulting di Mario Bruzzese', url: BASE, founder: { '@type': 'Person', name: 'Mario Bruzzese' } },
+    },
+  ],
+  noscript: '<h1>Chi siamo</h1><p>MB Consulting di Mario Bruzzese: formazione finanziata e corsi di sicurezza sul lavoro.</p>',
+});
+
 // ------------------------------------------------ guide (testi in seo/guide.js)
 pages.push({
   slug: 'guide',
@@ -403,7 +424,7 @@ G.guide.forEach((g) => {
         inLanguage: 'it-IT',
         dateModified: '2026-12-03',
         mainEntityOfPage: url,
-        author: { '@type': 'Person', name: 'Mario Bruzzese' },
+        author: { '@type': 'Person', name: 'Mario Bruzzese', url: `${BASE}/chi-siamo` },
         publisher: { '@type': 'Organization', name: 'MB Consulting', logo: { '@type': 'ImageObject', url: `${BASE}/logo.png` } },
       },
       {

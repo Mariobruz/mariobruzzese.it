@@ -157,6 +157,7 @@ const SORGENTI = {
   'durata-scadenza-corsi-sicurezza': [P('ScadenzeCorsi.jsx'), D('modalitaErogazione.js')],
   'codice-ateco-livello-di-rischio': [P('RischioAteco.jsx'), D('rischioAteco.js')],
   guide: [P('GuideIndice.jsx'), 'src/seo/guide.js'],
+  'chi-siamo': [P('ChiSiamo.jsx')],
 };
 const sorgentiDi = (slug) => SORGENTI[slug]
   || (slug.startsWith('guide/') ? [P('GuidaPagina.jsx'), 'src/seo/guide.js'] : null)
