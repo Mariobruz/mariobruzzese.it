@@ -363,15 +363,15 @@ const pages = [
 // ------------------------------------------------ guide (testi in seo/guide.js)
 pages.push({
   slug: 'guide',
-  title: `Guide su Fondi Interprofessionali e Formazione | ${SITE}`,
+  title: `Guide su Formazione Finanziata e Sicurezza sul Lavoro | ${SITE}`,
   description:
-    'Guide pratiche su fondi interprofessionali, FonARCom, cambio di fondo e formazione sulla sicurezza: regole, scadenze e come usare le risorse.',
+    'Guide pratiche su fondi interprofessionali, FonARCom, RLS e formazione obbligatoria sulla sicurezza: regole, scadenze e come muoversi.',
   priority: '0.7',
   changefreq: 'monthly',
   schema: [breadcrumb('Guide', `${BASE}/guide`)],
   noscript:
-    '<h1>Guide sulla formazione finanziata</h1>' +
-    '<p>Come funzionano i fondi interprofessionali, come usare le risorse che la tua azienda versa già e cosa sapere prima di cambiare fondo.</p><ul>' +
+    '<h1>Guide su formazione finanziata e sicurezza</h1>' +
+    '<p>Come usare i fondi interprofessionali per formare il personale e come mettersi in regola con la formazione obbligatoria sulla sicurezza.</p><ul>' +
     G.guide.map((g) => `<li><a href="${BASE}/guide/${g.slug}">${G.inlineHtml(g.titolo)}</a> — ${G.inlineHtml(g.breve)}</li>`).join('') +
     G.strumenti.map((x) => `<li><a href="${BASE}${x.link}">${G.inlineHtml(x.titolo)}</a> — ${G.inlineHtml(x.breve)}</li>`).join('') +
     '</ul>',

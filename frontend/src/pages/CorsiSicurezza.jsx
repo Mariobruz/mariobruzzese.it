@@ -13,6 +13,7 @@ import { WhatsAppFisso, WhatsAppLink, linkWhatsApp } from '../components/WhatsAp
 import { categorie, corsiPubblicabili } from '../data/corsiSicurezza';
 import { concludiAcquistoInCorso } from '../googleAds';
 import { BTN_VERDE } from '../components/stile';
+import { guide } from '../seo/guide';
 
 const ACCORDO = 'Accordo Stato-Regioni del 17 aprile 2025 (rep. atti n. 59/CSR)';
 
@@ -296,10 +297,15 @@ export default function CorsiSicurezza() {
                     <dd className="text-gray-900 font-semibold">{scad.validita}</dd>
                   </div>
                 </dl>
-                <p className="mt-4 text-sm">
+                <p className="mt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
                   <Link to="/durata-scadenza-corsi-sicurezza" className="font-semibold text-[#0b5e48] underline hover:text-[#0b7a5e]">
                     Durate e scadenze di tutti i corsi
                   </Link>
+                  {guide.filter((g) => (g.corsi || []).includes(dettaglio.id)).slice(0, 1).map((g) => (
+                    <Link key={g.slug} to={`/guide/${g.slug}`} className="font-semibold text-[#0b5e48] underline hover:text-[#0b7a5e]">
+                      Guida: {g.titolo.split(':')[0]}
+                    </Link>
+                  ))}
                 </p>
               </div>
             )}

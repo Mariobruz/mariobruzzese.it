@@ -1,5 +1,8 @@
 /**
- * guide.js — contenuti delle guide sulla formazione finanziata.
+ * guide.js — contenuti delle guide (formazione finanziata e sicurezza sul lavoro).
+ *
+ * tema: 'fondi' o 'sicurezza' (decide sezione dell'indice e colonna laterale);
+ * corsi: id dei corsi E-learning collegati (solo guide sulla sicurezza).
  *
  * Sorgente unica: la usano sia le pagine React (GuidaPagina, GuideIndice) sia
  * il prerender (pages.js), che mette tutto il testo nell'HTML statico.
@@ -13,6 +16,7 @@ const AGGIORNATA = 'dicembre 2026';
 const guide = [
   {
     slug: 'fondi-interprofessionali',
+    tema: 'fondi',
     titolo: 'Fondi interprofessionali: cosa sono, come si aderisce e come si usano',
     breve: 'Cosa sono i fondi, da dove arrivano le risorse, come si aderisce in UniEmens e quali strade ci sono per finanziare i corsi.',
     titoloSeo: 'Fondi Interprofessionali: Cosa Sono e Come Aderire (Guida 2026)',
@@ -120,6 +124,7 @@ const guide = [
 
   {
     slug: 'fonarcom',
+    tema: 'fondi',
     titolo: 'FonARCom: come funziona, Conto Formazione e Avvisi',
     breve: 'Chi può attivare il Conto Formazione, quanto viene accantonato, quando scadono le risorse e come funzionano gli Avvisi per le piccole imprese.',
     titoloSeo: 'FonARCom: Conto Formazione, Avvisi e Come Funziona (2026)',
@@ -235,6 +240,7 @@ const guide = [
 
   {
     slug: 'cambiare-fondo-interprofessionale',
+    tema: 'fondi',
     titolo: 'Cambiare fondo interprofessionale: revoca, nuova adesione e portabilità',
     breve: 'Come si revoca un fondo e si aderisce a un altro in UniEmens, cosa succede alle risorse già versate e cosa controllare prima.',
     titoloSeo: 'Cambiare Fondo Interprofessionale: Revoca e Portabilità',
@@ -324,6 +330,215 @@ const guide = [
       { nome: 'Fon.Coop — Revocare per aderire (procedura UniEmens)', url: 'https://foncoop.coop/per-la-formazione-aderire-fcop/revocare-per-aderire-a-fon-coop/' },
     ],
     correlati: ['fondi-interprofessionali', 'fonarcom'],
+  },
+
+  // ------------------------------------------------------------ SICUREZZA SUL LAVORO
+  {
+    slug: 'rls-rappresentante-lavoratori-sicurezza',
+    tema: 'sicurezza',
+    titolo: 'RLS: chi è il rappresentante dei lavoratori per la sicurezza e che formazione deve fare',
+    breve: 'Chi è l’RLS, come si elegge, quanti ne servono, cosa fa e quante ore di formazione e aggiornamento sono obbligatorie.',
+    titoloSeo: 'RLS: Chi è, Cosa Fa e Formazione Obbligatoria (32 ore)',
+    descrizione:
+      'RLS spiegato semplice: chi è, come si elegge, quanti ne servono, cosa fa, corso di 32 ore e aggiornamento annuale secondo il D.Lgs. 81/2008.',
+    intro:
+      'In ogni azienda con dipendenti c’è, o dovrebbe esserci, un rappresentante dei lavoratori per la sicurezza. Ecco chi è, come viene scelto, cosa può fare e quale formazione gli serve, secondo il testo vigente del D.Lgs. 81/2008.',
+    inBreve: [
+      'L’RLS è il lavoratore **eletto o designato** per rappresentare i colleghi su salute e sicurezza.',
+      'Va eletto o designato **in tutte le aziende**; se nessuno viene eletto, le funzioni passano all’**RLS territoriale**.',
+      'Formazione iniziale di **32 ore**, di cui 12 sui rischi dell’azienda, e aggiornamento **ogni anno**: almeno 4 ore da 15 a 50 lavoratori, 8 ore oltre 50.',
+      'Non può essere anche **RSPP o ASPP**.',
+      'Quando viene eletto o designato un nuovo RLS, il datore di lavoro lo **comunica all’INAIL**.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Chi è l’RLS',
+        blocchi: [
+          'Il rappresentante dei lavoratori per la sicurezza (RLS) è la persona eletta o designata per rappresentare i lavoratori su tutto ciò che riguarda la salute e la sicurezza durante il lavoro. È un lavoratore dell’azienda, non un consulente esterno: fa da tramite tra i colleghi e il datore di lavoro e viene consultato sulle scelte di prevenzione.',
+          'Il D.Lgs. 81/2008 lo prevede a tre livelli: **aziendale**, **territoriale o di comparto** (RLST) e **di sito produttivo** (porti, grandi cantieri, impianti siderurgici e contesti con più aziende e oltre 500 addetti).',
+        ],
+      },
+      {
+        titolo: 'Come si elegge e quanti RLS servono',
+        blocchi: [
+          'L’RLS va eletto o designato **in tutte le aziende o unità produttive** (art. 47).',
+          {
+            ul: [
+              '**Fino a 15 lavoratori**: di norma lo eleggono direttamente i lavoratori al loro interno, oppure si fa riferimento all’RLS territoriale.',
+              '**Oltre 15 lavoratori**: è eletto o designato dai lavoratori nell’ambito delle rappresentanze sindacali aziendali; se non ci sono, lo eleggono i lavoratori al loro interno.',
+            ],
+          },
+          'Il numero minimo è fissato dalla legge:',
+          {
+            ul: [
+              '**1 RLS** fino a 200 lavoratori;',
+              '**3 RLS** da 201 a 1.000 lavoratori;',
+              '**6 RLS** oltre 1.000 lavoratori, aumentabili dagli accordi collettivi.',
+            ],
+          },
+          'Modalità di elezione, tempo retribuito per l’incarico e strumenti sono stabiliti dalla contrattazione collettiva. Di norma l’elezione si tiene in corrispondenza della giornata nazionale per la salute e sicurezza sul lavoro.',
+        ],
+      },
+      {
+        titolo: 'Se nessuno viene eletto: l’RLS territoriale',
+        blocchi: [
+          'Se i lavoratori non eleggono un rappresentante, le funzioni sono svolte dall’**RLS territoriale** o di comparto (o da quello di sito produttivo), salvo diverse intese tra le parti sociali. L’RLST segue tutte le aziende del territorio o del settore che non hanno un RLS interno; il suo nominativo lo comunica alle aziende l’organismo paritetico.',
+          'Le aziende senza RLS interno partecipano al Fondo previsto dall’art. 52, salvo i settori in cui gli accordi interconfederali prevedono sistemi di rappresentanza o pariteticità a cui l’azienda aderisce.',
+        ],
+      },
+      {
+        titolo: 'Cosa fa l’RLS',
+        blocchi: [
+          'Le sue attribuzioni principali sono indicate dall’art. 50. L’RLS:',
+          {
+            ul: [
+              'accede ai luoghi di lavoro;',
+              'è **consultato** prima e in modo tempestivo sulla valutazione dei rischi, sulla nomina di RSPP, addetti alle emergenze e medico competente e sull’organizzazione della formazione;',
+              'riceve le informazioni e i documenti sui rischi e sulle misure di prevenzione e, su richiesta, **copia del documento di valutazione dei rischi** (DVR);',
+              'partecipa alla **riunione periodica** sulla sicurezza;',
+              'fa proposte, segnala i rischi al datore di lavoro e può rivolgersi alle autorità se ritiene inadeguate le misure adottate.',
+            ],
+          },
+          'Deve avere il tempo necessario per l’incarico **senza perdita di retribuzione**, i mezzi e gli spazi per svolgerlo, e non può subire pregiudizi per la sua attività. È tenuto alla riservatezza sui dati e sui processi produttivi di cui viene a conoscenza.',
+          'Il ruolo di RLS è **incompatibile** con quello di responsabile o addetto del servizio di prevenzione e protezione (RSPP o ASPP).',
+        ],
+      },
+      {
+        titolo: 'La formazione obbligatoria dell’RLS',
+        blocchi: [
+          'L’RLS ha diritto a una formazione specifica sui rischi presenti negli ambiti in cui rappresenta i colleghi (art. 37, commi 10 e 11). Modalità, durata e contenuti sono stabiliti dalla contrattazione collettiva nazionale, ma la legge fissa i minimi:',
+          {
+            ul: [
+              '**32 ore iniziali**, di cui **12 sui rischi specifici** dell’azienda e sulle misure adottate, con verifica di apprendimento;',
+              '**aggiornamento annuale** di almeno **4 ore** nelle imprese da 15 a 50 lavoratori e di almeno **8 ore** in quelle oltre 50;',
+              'nelle imprese **sotto i 15 lavoratori** l’aggiornamento lo disciplina il contratto collettivo nazionale, in proporzione alla dimensione e al livello di rischio (regola introdotta alla fine del 2025).',
+            ],
+          },
+          'I contenuti minimi comprendono principi giuridici, legislazione sulla sicurezza, soggetti e obblighi, fattori di rischio e valutazione dei rischi, misure di prevenzione, aspetti normativi della rappresentanza e tecniche di comunicazione. La formazione si svolge **durante l’orario di lavoro** e senza costi per il lavoratore.',
+          '**Si può fare online?** La formazione dell’RLS non è regolata dall’Accordo Stato-Regioni ma dalla contrattazione collettiva: è il **CCNL** applicato in azienda a stabilire se è ammesso l’e-learning. Prima di iscriverti verificalo, oppure scrivici e lo controlliamo noi.',
+          'Trovi il [corso RLS di 32 ore](/corsi-sicurezza/rls-32h) e gli aggiornamenti per le aziende [fino a 50 lavoratori](/corsi-sicurezza/aggiornamento-rls-fino-50-4h) e [oltre 50](/corsi-sicurezza/aggiornamento-rls-oltre-50-8h).',
+        ],
+      },
+      {
+        titolo: 'Cosa rischia l’azienda',
+        blocchi: [
+          {
+            ul: [
+              '**Formazione dell’RLS mancante**: arresto da due a quattro mesi o ammenda da 1.708,61 a 7.403,96 euro per il datore di lavoro e il dirigente (art. 55, comma 5, lettera c).',
+              '**Nuovo RLS non comunicato all’INAIL**: sanzione amministrativa da 71,19 a 427,16 euro (art. 55, comma 5, lettera l).',
+            ],
+          },
+          'Come e quando fare la comunicazione lo trovi nella [guida alla comunicazione dell’RLS all’INAIL](/guide/comunicazione-rls-inail).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'L’RLS è obbligatorio in tutte le aziende?', r: 'La legge prevede che in tutte le aziende o unità produttive l’RLS sia eletto o designato. Se i lavoratori non lo eleggono, le sue funzioni sono svolte dall’RLS territoriale o di sito produttivo.' },
+      { d: 'Quante ore dura il corso RLS?', r: 'Almeno 32 ore iniziali, di cui 12 sui rischi specifici dell’azienda, con verifica finale. Poi serve un aggiornamento ogni anno: almeno 4 ore da 15 a 50 lavoratori e 8 ore oltre 50.' },
+      { d: 'Il corso RLS si può fare online?', r: 'Dipende dal contratto collettivo applicato in azienda: è il CCNL a stabilire se la formazione dell’RLS può essere svolta in e-learning.' },
+      { d: 'L’RLS può essere anche RSPP?', r: 'No. Il ruolo di RLS è incompatibile con la nomina a responsabile o addetto del servizio di prevenzione e protezione.' },
+      { d: 'Il nominativo dell’RLS va comunicato all’INAIL?', r: 'Sì, in caso di nuova elezione o designazione. La comunicazione si fa online e spetta al datore di lavoro, che può farla anche tramite il consulente del lavoro.' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 37, 47-50, 55)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['comunicazione-rls-inail'],
+    corsi: ['rls-32h', 'aggiornamento-rls-fino-50-4h', 'aggiornamento-rls-oltre-50-8h'],
+  },
+
+  {
+    slug: 'comunicazione-rls-inail',
+    tema: 'sicurezza',
+    titolo: 'Comunicazione dell’RLS all’INAIL: quando va fatta e come si fa',
+    breve: 'Chi deve comunicare il nominativo dell’RLS, entro quando, i passaggi del servizio online INAIL e la sanzione se manca.',
+    titoloSeo: 'Comunicazione RLS INAIL: Quando e Come si Fa',
+    descrizione:
+      'Comunicazione del nominativo RLS all’INAIL: quando è obbligatoria, scadenza del 31 marzo, passaggi del servizio Dichiarazione RLS e sanzioni.',
+    intro:
+      'Quando in azienda viene eletto o designato un nuovo rappresentante dei lavoratori per la sicurezza, il datore di lavoro deve comunicarne il nominativo all’INAIL. È un adempimento online di pochi minuti, ma se manca è sanzionato. Ecco quando va fatto e come.',
+    inBreve: [
+      'L’obbligo è del **datore di lavoro** (art. 18, comma 1, lettera aa, D.Lgs. 81/2008).',
+      'Va fatta solo in caso di **nuova elezione o designazione**: se l’RLS è lo stesso, non si rinvia nulla.',
+      'La scadenza indicata ogni anno è il **31 marzo**, per le nomine dell’anno precedente.',
+      'Si fa online con il servizio INAIL **“Dichiarazione RLS”**, anche tramite il consulente del lavoro.',
+      'Se manca: sanzione amministrativa da **71,19 a 427,16 euro**.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Cosa dice la legge',
+        blocchi: [
+          'L’art. 18, comma 1, lettera aa) del D.Lgs. 81/2008 obbliga il datore di lavoro a comunicare **in via telematica all’INAIL**, in caso di **nuova elezione o designazione**, i nominativi dei rappresentanti dei lavoratori per la sicurezza. L’INAIL li trasmette al sistema informativo nazionale per la prevenzione.',
+          'Chi ha già comunicato il proprio RLS non deve ripetere la comunicazione ogni anno: serve solo quando arriva un nuovo rappresentante o cambiano i suoi dati.',
+        ],
+      },
+      {
+        titolo: 'Entro quando',
+        blocchi: [
+          'Le indicazioni operative diffuse ogni anno fissano la scadenza al **31 marzo**: entro quella data si comunicano le elezioni o designazioni avvenute nell’anno precedente. Per esempio, entro il 31 marzo 2027 vanno comunicati gli RLS eletti o designati nel corso del 2026.',
+          'La comunicazione va fatta **per ogni unità produttiva**: un’azienda con più sedi associa a ciascuna il proprio RLS.',
+        ],
+      },
+      {
+        titolo: 'Chi può farla',
+        blocchi: [
+          'L’obbligo è del datore di lavoro. Il servizio INAIL è utilizzabile dai titolari delle posizioni assicurative e anche dai **consulenti del lavoro** e dalle associazioni di categoria che gestiscono l’azienda. Le aziende non assicurate INAIL possono registrarsi come utenti generici e censire la propria ditta.',
+        ],
+      },
+      {
+        titolo: 'Come si fa, passo per passo',
+        blocchi: [
+          {
+            ol: [
+              'Accedi a inail.it con **“Accedi ai servizi online”** usando le tue credenziali.',
+              'Nel menu a sinistra scegli **“RLS”** e poi **“Dichiarazione RLS”**.',
+              'Seleziona la ditta e l’**unità produttiva** a cui associare il rappresentante.',
+              'Premi **“Inserisci rappresentante”** e compila codice fiscale, cognome, nome e la **data da cui svolge la funzione**.',
+              'Dal menu scegli **“Inoltra”** e conferma: il sistema mostra l’esito e gli estremi della pratica.',
+              'Conserva la **ricevuta** in PDF: la trovi con “Stampa” o nello “Storico pratiche”.',
+            ],
+          },
+          'Per aziende con molte sedi c’è anche il caricamento massivo tramite un file Excel scaricabile dal servizio.',
+        ],
+      },
+      {
+        titolo: 'Sostituzioni e correzioni',
+        blocchi: [
+          'Se cambia l’RLS o va corretto un dato, si apre la pratica già inoltrata dallo “Storico pratiche”, si sceglie **“Modifica”**, si aggiorna il rappresentante e si inoltra di nuovo. Le modifiche valgono solo dopo il nuovo inoltro.',
+        ],
+      },
+      {
+        titolo: 'Casi particolari',
+        blocchi: [
+          {
+            ul: [
+              '**Nessun RLS eletto**: la legge chiede la comunicazione solo quando c’è una nuova elezione o designazione. In questo caso le funzioni sono svolte dall’RLS territoriale, il cui nominativo viene comunicato all’azienda dall’organismo paritetico.',
+              '**RLS confermato alla scadenza del mandato**: se il rappresentante resta lo stesso non serve un nuovo invio, salvo variazioni dei dati.',
+              '**Più sedi**: una comunicazione per ogni unità produttiva, ciascuna con il proprio RLS.',
+            ],
+          },
+        ],
+      },
+      {
+        titolo: 'E la formazione del nuovo RLS?',
+        blocchi: [
+          'Ogni nuovo rappresentante deve seguire il corso di **32 ore** e poi l’aggiornamento annuale. Chi è, cosa fa e che formazione serve lo trovi nella [guida all’RLS](/guide/rls-rappresentante-lavoratori-sicurezza); il corso è nella pagina [Formazione RLS 32 ore](/corsi-sicurezza/rls-32h).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'La comunicazione dell’RLS all’INAIL va fatta ogni anno?', r: 'No. Va fatta solo in caso di nuova elezione o designazione dell’RLS, o se cambiano i suoi dati. Se il rappresentante è lo stesso non si rinvia nulla.' },
+      { d: 'Qual è la scadenza?', r: 'Le indicazioni operative fissano il 31 marzo di ogni anno per le elezioni o designazioni avvenute nell’anno precedente.' },
+      { d: 'Può farla il consulente del lavoro?', r: 'Sì. Il servizio Dichiarazione RLS dell’INAIL è utilizzabile anche dai consulenti del lavoro e dalle associazioni di categoria per conto dell’azienda.' },
+      { d: 'Cosa si rischia se non si comunica?', r: 'Una sanzione amministrativa da 71,19 a 427,16 euro per il datore di lavoro o il dirigente (art. 55, comma 5, lettera l, D.Lgs. 81/2008).' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 18, 48, 55)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+      { nome: 'INAIL — Guida applicativa Dichiarazione RLS per le aziende (versione 6.0)', url: 'https://www.inail.it/content/dam/inail-hub-site/documenti/modulistica-prevenzione/2025/01/Dichiarazione%20RLS%20guida%20applicativa%20azienda.pdf' },
+      { nome: 'Assolombarda — Comunicazione all’INAIL del nominativo RLS', url: 'https://www.assolombarda.it/servizi/salute-e-sicurezza-sul-lavoro/informazioni/comunicazione-allinail-del-nominativo-rls' },
+      { nome: 'PuntoSicuro — RLS, comunicazione entro il 31 marzo 2026', url: 'https://www.puntosicuro.it/archivio-news-brevi/rls-comunicazione-entro-il-31-marzo-2026-iNews1-2733.php' },
+    ],
+    correlati: ['rls-rappresentante-lavoratori-sicurezza'],
+    corsi: ['rls-32h', 'aggiornamento-rls-fino-50-4h', 'aggiornamento-rls-oltre-50-8h'],
   },
 ];
 

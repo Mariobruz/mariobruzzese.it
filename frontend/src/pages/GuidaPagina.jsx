@@ -5,9 +5,10 @@ import SEOHead from '../components/SEOHead';
 import ContactModal from '../components/ContactModal';
 import { BTN_VERDE } from '../components/stile';
 import { AGGIORNATA, guide } from '../seo/guide';
+import { corsiPubblicabili } from '../data/corsiSicurezza';
 
 /**
- * Guida sulla formazione finanziata (/guide/:slug). I testi stanno in seo/guide.js,
+ * Guida (/guide/:slug): formazione finanziata (tema 'fondi') o sicurezza sul lavoro (tema 'sicurezza'). I testi stanno in seo/guide.js,
  * la stessa sorgente da cui il prerender scrive l'HTML statico per Google.
  */
 
@@ -38,6 +39,9 @@ export default function GuidaPagina() {
   const g = guide.find((x) => x.slug === slug);
   if (!g) return <Navigate to="/guide" replace />;
   const correlate = g.correlati.map((s) => guide.find((x) => x.slug === s)).filter(Boolean);
+  const sicurezza = g.tema === 'sicurezza';
+  const catalogo = sicurezza ? corsiPubblicabili() : [];
+  const corsi = (g.corsi || []).map((id) => catalogo.find((c) => c.id === id)).filter(Boolean);
 
   return (
     <div className="bg-white">
@@ -110,13 +114,31 @@ export default function GuidaPagina() {
 
         {/* ------------------------------------------------ colonna laterale */}
         <aside className="space-y-6 lg:sticky lg:top-[112px] lg:self-start">
-          <div className="rounded-2xl bg-[#0f2742] p-6 text-white">
-            <p className="text-xl font-bold">Quante risorse ha la tua azienda?</p>
-            <p className="mt-2 text-gray-100">Verifichiamo fondo, risorse disponibili e strumenti che puoi usare.</p>
-            <button type="button" onClick={() => setContattoAperto(true)} className={`${BTN_VERDE} mt-4 w-full px-5 py-3`}>
-              Verifica le opportunità
-            </button>
-          </div>
+          {sicurezza ? (
+            <div className="rounded-2xl bg-[#0f2742] p-6 text-white">
+              <p className="text-xl font-bold">Corsi collegati</p>
+              <p className="mt-2 text-gray-100">E-learning con attestato verificabile tramite QR code.</p>
+              <ul className="mt-4 space-y-3">
+                {corsi.map((c) => (
+                  <li key={c.id}>
+                    <Link to={`/corsi-sicurezza/${c.id}`} className="group flex items-start justify-between gap-3 font-semibold text-white hover:text-[#86efb4]">
+                      <span>{c.titolo} <span className="font-normal text-gray-300">· {c.ore} ore</span></span>
+                      <ArrowRight className="mt-1 w-4 h-4 shrink-0 text-[#86efb4]" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/corsi-sicurezza" className={`${BTN_VERDE} mt-5 w-full px-5 py-3`}>Tutti i corsi E-learning 81/08</Link>
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-[#0f2742] p-6 text-white">
+              <p className="text-xl font-bold">Quante risorse ha la tua azienda?</p>
+              <p className="mt-2 text-gray-100">Verifichiamo fondo, risorse disponibili e strumenti che puoi usare.</p>
+              <button type="button" onClick={() => setContattoAperto(true)} className={`${BTN_VERDE} mt-4 w-full px-5 py-3`}>
+                Verifica le opportunità
+              </button>
+            </div>
+          )}
           <div className="rounded-2xl border border-gray-200 p-6">
             <p className="font-bold text-gray-900">Leggi anche</p>
             <ul className="mt-3 space-y-3">
@@ -128,8 +150,9 @@ export default function GuidaPagina() {
                 </li>
               ))}
               <li>
-                <Link to="/formazione-finanziata" className="group flex gap-2 font-semibold text-gray-900 hover:text-[#0b7a5e]">
-                  <ArrowRight className="mt-0.5 w-5 h-5 shrink-0 text-[#0b7a5e]" aria-hidden="true" /> Catalogo dei corsi finanziabili
+                <Link to={sicurezza ? '/durata-scadenza-corsi-sicurezza' : '/formazione-finanziata'} className="group flex gap-2 font-semibold text-gray-900 hover:text-[#0b7a5e]">
+                  <ArrowRight className="mt-0.5 w-5 h-5 shrink-0 text-[#0b7a5e]" aria-hidden="true" />
+                  {sicurezza ? 'Durata e scadenza di tutti i corsi' : 'Catalogo dei corsi finanziabili'}
                 </Link>
               </li>
             </ul>
@@ -140,10 +163,22 @@ export default function GuidaPagina() {
       {/* ------------------------------------------------ chiusura */}
       <section className="bg-[#0f2742] text-white">
         <div className="max-w-6xl mx-auto px-6 py-14 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold">Vuoi usare i fondi per formare il tuo personale?</h2>
-          <button type="button" onClick={() => setContattoAperto(true)} className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>
-            Parliamo del tuo progetto
-          </button>
+          {sicurezza ? (
+            <>
+              <h2 className="text-3xl sm:text-4xl font-bold">Ti serve il corso?</h2>
+              <p className="mt-3 text-lg text-gray-100">Lo segui online quando vuoi, con attestato scaricabile dalla piattaforma.</p>
+              <Link to={corsi[0] ? `/corsi-sicurezza/${corsi[0].id}` : '/corsi-sicurezza'} className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>
+                {corsi[0] ? `Vai al corso ${corsi[0].titolo}` : 'Vedi i corsi'}
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2 className="text-3xl sm:text-4xl font-bold">Vuoi usare i fondi per formare il tuo personale?</h2>
+              <button type="button" onClick={() => setContattoAperto(true)} className={`${BTN_VERDE} mt-6 text-lg px-8 py-3.5`}>
+                Parliamo del tuo progetto
+              </button>
+            </>
+          )}
         </div>
       </section>
 
