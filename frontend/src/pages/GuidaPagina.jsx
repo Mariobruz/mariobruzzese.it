@@ -128,7 +128,7 @@ export default function GuidaPagina() {
                   </li>
                 ))}
               </ul>
-              <Link to="/corsi-sicurezza" className={`${BTN_VERDE} mt-5 w-full px-5 py-3`}>Tutti i corsi E-learning 81/08</Link>
+              <Link to="/corsi-sicurezza" className={`${BTN_VERDE} mt-5 w-full px-5 py-3`}>Tutti i corsi di sicurezza sul lavoro</Link>
             </div>
           ) : (
             <div className="rounded-2xl bg-[#0f2742] p-6 text-white">

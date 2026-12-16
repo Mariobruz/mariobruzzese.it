@@ -14,6 +14,8 @@ import { categorie, corsiPubblicabili } from '../data/corsiSicurezza';
 import { concludiAcquistoInCorso } from '../googleAds';
 import { BTN_VERDE } from '../components/stile';
 import { guide } from '../seo/guide';
+import { DOMANDE_MODALITA } from '../data/faqCatalogo';
+import CorsiObbligatori from '../components/CorsiObbligatori';
 
 const ACCORDO = 'Accordo Stato-Regioni del 17 aprile 2025 (rep. atti n. 59/CSR)';
 
@@ -30,11 +32,7 @@ const PASSI = [
   { titolo: 'Inizi il corso', testo: 'Al primo accesso il partecipante completa i suoi dati e inizia il corso. Superato il test finale, riceve l’attestato verificabile tramite QR code.' },
 ];
 
-const DOMANDE = [
-  { domanda: 'Come si svolgono i corsi?', risposta: 'In e-learning asincrono: si seguono da computer, tablet o telefono, negli orari che decidi tu, senza aula e senza trasferte. Puoi iscrivere in una volta sola tutti i dipendenti da formare.' },
-  { domanda: 'L’attestato ha validità?', risposta: 'Sì. I corsi sono realizzati in convenzione con O.P.N. Italia Lavoro, in conformità al D.Lgs. 81/2008 e all’Accordo Stato-Regioni del 17 aprile 2025. L’attestato indica come soggetto formatore O.P.N. Italia Lavoro – CNL – EBAFoS ed è verificabile tramite QR code sul sito opnitalialavoro.it.' },
-  { domanda: 'È previsto un aggiornamento?', risposta: 'Sì: la formazione va aggiornata periodicamente e in catalogo trovi i corsi di aggiornamento per ogni figura. Nella pagina «Durate e scadenze» c’è la periodicità di ciascun corso secondo l’Accordo Stato-Regioni 2025.' },
-];
+const DOMANDE = DOMANDE_MODALITA;
 
 const LIMITE = 6;
 const TITOLO_CATEGORIA = {
@@ -140,20 +138,6 @@ export default function CorsiSicurezza() {
   const elencoMostrato = cerca || tuttiVisibili ? elenco : elenco.slice(0, LIMITE);
 
   // Formato "pagina riepilogo" di Google: posizione e indirizzo di ogni scheda corso
-  const schema = useMemo(
-    () => JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Corsi di sicurezza sul lavoro online',
-      numberOfItems: corsi.length,
-      itemListElement: corsi.map((c, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        url: `https://www.mariobruzzese.it/corsi-sicurezza/${c.id}`,
-      })),
-    }),
-    [corsi]
-  );
 
   if (ritorno) {
     const ok = ritorno.esito === 'ok';
@@ -448,7 +432,6 @@ export default function CorsiSicurezza() {
         title="Corsi Sicurezza sul Lavoro Online – Accordo Stato-Regioni 2025"
         description="Corsi di sicurezza sul lavoro online, Accordo Stato-Regioni 2025: lavoratori, datore di lavoro, RSPP, RLS, formatori, HACCP. Attestato con QR code, da 40 €."
         canonical="https://www.mariobruzzese.it/corsi-sicurezza"
-        schema={schema}
       />
 
       {/* ------------------------------------------------ apertura */}
@@ -603,6 +586,9 @@ export default function CorsiSicurezza() {
           </p>
         </div>
       </section>
+
+      {/* ------------------------------------------------ corsi obbligatori, costi, guide, FAQ */}
+      <CorsiObbligatori corsi={corsi} />
 
       {/* ------------------------------------------------ come funziona */}
       <section className="bg-[#eef8f2] py-14">

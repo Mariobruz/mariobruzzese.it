@@ -116,6 +116,52 @@ async function caricaFaq() {
 }
 let FAQ = null;
 
+async function caricaFaqCatalogo() {
+  const sorgente = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'faqCatalogo.js'), 'utf8');
+  return import('data:text/javascript;base64,' + Buffer.from(sorgente).toString('base64'));
+}
+
+/**
+ * Data dell'ultima modifica di una pagina per la sitemap: l'ultimo commit git che ha
+ * toccato i suoi file sorgente. Senza storia git (copia senza .git o clone parziale)
+ * la data non è affidabile e <lastmod> viene omesso: meglio nessuna data che una falsa.
+ */
+const { execFileSync } = require('child_process');
+const FRONTEND = path.join(__dirname, '..');
+let gitAffidabile = null;
+function dataModifica(file) {
+  if (gitAffidabile === null) {
+    try {
+      const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: FRONTEND, encoding: 'utf8' }).trim();
+      gitAffidabile = shallow === 'false';
+    } catch (e) { gitAffidabile = false; }
+    if (!gitAffidabile) console.log('  (sitemap senza <lastmod>: storia git non disponibile)');
+  }
+  if (!gitAffidabile) return null;
+  const date = file.map((f) => {
+    try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: FRONTEND, encoding: 'utf8' }).trim(); } catch (e) { return ''; }
+  }).filter(Boolean).sort();
+  return date.length ? date[date.length - 1] : null;
+}
+const P = (n) => `src/pages/${n}`, D = (n) => `src/data/${n}`;
+const SORGENTI = {
+  '': [P('Home.jsx')],
+  'corsi-sicurezza': [P('CorsiSicurezza.jsx'), 'src/components/CorsiObbligatori.jsx', D('corsiSicurezza.js'), D('faqCatalogo.js'), D('modalitaErogazione.js')],
+  servizi: [P('Services.jsx')],
+  professionisti: [P('CaseStudies.jsx')],
+  faq: [P('FAQ.jsx'), 'src/mock.js'],
+  'condizioni-vendita': [P('CondizioniVendita.jsx')],
+  'corsi-sicurezza-calabria': [P('CorsiCalabria.jsx'), D('corsiSicurezza.js')],
+  'formazione-finanziata': [P('FormazioneFinanziata.jsx'), D('catalogoFinanziato.js')],
+  privacy: [P('Privacy.jsx')],
+  'durata-scadenza-corsi-sicurezza': [P('ScadenzeCorsi.jsx'), D('modalitaErogazione.js')],
+  'codice-ateco-livello-di-rischio': [P('RischioAteco.jsx'), D('rischioAteco.js')],
+  guide: [P('GuideIndice.jsx'), 'src/seo/guide.js'],
+};
+const sorgentiDi = (slug) => SORGENTI[slug]
+  || (slug.startsWith('guide/') ? [P('GuidaPagina.jsx'), 'src/seo/guide.js'] : null)
+  || (slug.startsWith('corsi-sicurezza/') ? [P('CorsiSicurezza.jsx'), D('corsiSicurezza.js'), D('programmiCorsi.js'), D('faqCorsi.js'), D('modalitaErogazione.js')] : null);
+
 async function caricaModalita() {
   const sorgente = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'modalitaErogazione.js'), 'utf8');
   return import('data:text/javascript;base64,' + Buffer.from(sorgente).toString('base64'));
@@ -194,6 +240,7 @@ const schede = corsi.map(paginaCorso);
 
 // Catalogo: elenco dei corsi generato dal catalogo vero (niente prezzi scritti a mano).
 // Formato "pagina riepilogo" di Google: solo posizione e indirizzo di ogni scheda.
+const faqCatalogo = await caricaFaqCatalogo();
 const catalogo = pages.find((p) => p.slug === 'corsi-sicurezza');
 if (catalogo) {
   catalogo.schema = [
@@ -206,7 +253,14 @@ if (catalogo) {
         '@type': 'ListItem', position: i + 1, url: `${BASE}/corsi-sicurezza/${c.id}`,
       })),
     },
-    ...catalogo.schema.filter((x) => x['@type'] !== 'ItemList'),
+    ...catalogo.schema.filter((x) => x['@type'] !== 'ItemList' && x['@type'] !== 'FAQPage'),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [...faqCatalogo.domandeCorsiSicurezza(corsi), ...faqCatalogo.DOMANDE_MODALITA].map((d) => ({
+        '@type': 'Question', name: d.domanda, acceptedAnswer: { '@type': 'Answer', text: d.risposta },
+      })),
+    },
   ];
   // collegamenti a tutte le schede anche nella versione senza JavaScript
   // elenco per categoria generato dal catalogo: prezzi e corsi sempre allineati al sito
@@ -306,14 +360,13 @@ for (const [vecchio, nuovo] of Object.entries(SPOSTATE)) {
 }
 
 // sitemap.xml sempre allineata alle rotte
-const today = new Date().toISOString().slice(0, 10);
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   [...pages, ...schede]
     .filter((p) => !p.noindex)
     .map(
       (p) =>
-        `  <url><loc>${p.slug ? `${BASE}/${p.slug}` : `${BASE}/`}</loc><lastmod>${today}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`
+        `  <url><loc>${p.slug ? `${BASE}/${p.slug}` : `${BASE}/`}</loc>${(() => { const s = sorgentiDi(p.slug); const d = s && dataModifica(s); return d ? `<lastmod>${d}</lastmod>` : ''; })()}<changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`
     )
     .join('\n') +
   `\n</urlset>\n`;

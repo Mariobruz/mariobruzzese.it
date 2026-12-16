@@ -9,7 +9,6 @@ import ContactModal from '../components/ContactModal';
  * Home: stessa impaginazione delle pagine interne (apertura blu con taglio
  * diagonale, schede chiare, fasce verde chiaro, chiusura blu).
  */
-const _seoSchemaHome = "{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Fondi Interprofessionali | MB Consulting\",\"url\":\"https://www.mariobruzzese.it/\",\"description\":\"Consulenza fondi interprofessionali per la formazione aziendale finanziata al 100%.\"}";
 
 const BTN_VERDE = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#0b7a5e] text-white font-bold hover:bg-[#09634c] transition-colors';
 
@@ -45,7 +44,6 @@ const Home = () => {
         title="Fondi Interprofessionali | Consulenza Formazione Finanziata"
         description="Formazione aziendale finanziata dai fondi interprofessionali: MB Consulting segue verifica del fondo, piano formativo, corsi e rendicontazione."
         canonical="https://www.mariobruzzese.it/"
-        schema={_seoSchemaHome}
       />
 
       {/* ------------------------------------------------ apertura */}
@@ -156,7 +154,7 @@ const Home = () => {
               ))}
             </ul>
             <Link to="/corsi-sicurezza" className="mt-4 inline-flex items-center gap-1.5 font-bold text-[#0b7a5e] underline underline-offset-4">
-              Tutti i corsi E-learning 81/08 <ArrowRight className="w-4 h-4" />
+              Tutti i corsi di sicurezza sul lavoro online <ArrowRight className="w-4 h-4" />
             </Link>
             <p className="mt-3 text-sm text-gray-500">Corsi a pagamento, non coperti dai fondi interprofessionali.</p>
           </aside>

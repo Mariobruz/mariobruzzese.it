@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Scarica il codice
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # storia completa: la sitemap prende le date dall'ultimo commit di ogni pagina
 
       - name: Configura Node.js
         uses: actions/setup-node@v4
