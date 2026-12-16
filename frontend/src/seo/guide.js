@@ -704,6 +704,193 @@ const guide = [
     corsi: [],
     preventivo: 'Ciao, vorrei un preventivo per il corso per preposti in presenza.',
   },
+  {
+    slug: 'corso-sicurezza-online-valido',
+    tema: 'sicurezza',
+    titolo: 'Corso di sicurezza sul lavoro online: è valido?',
+    breve: 'Quali corsi di sicurezza si possono fare in e-learning secondo l’Accordo Stato-Regioni 2025 e come riconoscere un corso online valido.',
+    titoloSeo: 'Corso Sicurezza sul Lavoro Online: è Valido? (Accordo 2025)',
+    descrizione:
+      'Quando un corso di sicurezza sul lavoro online è valido: corsi ammessi in e-learning dall’Accordo Stato-Regioni 2025, piattaforma e attestato.',
+    intro:
+      'Sì, un corso di sicurezza online può essere valido quanto uno in aula, ma non tutti i corsi si possono fare in e-learning e non tutte le piattaforme vanno bene. Ecco cosa prevede l’Accordo Stato-Regioni del 17 aprile 2025 e come riconoscere un corso online in regola.',
+    inBreve: [
+      'L’e-learning è ammesso solo per alcuni corsi: **formazione generale** dei lavoratori, **specifica a rischio basso**, **dirigenti**, **datore di lavoro**, **modulo A** di RSPP e ASPP e quasi tutti gli **aggiornamenti**.',
+      'Non si possono fare online i corsi per **preposti**, la formazione del **datore di lavoro che fa da RSPP**, **spazi confinati** e **attrezzature** (carrelli, gru, piattaforme).',
+      'La piattaforma deve **tracciare** ogni accesso e attività, con **tutor** e **verifica finale**.',
+      'Il corso deve essere erogato da un **soggetto formatore** con i requisiti previsti e rilasciare un **attestato** verificabile.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Cosa intende la legge per e-learning',
+        blocchi: [
+          'L’Accordo Stato-Regioni 2025 definisce l’e-learning come una formazione a distanza **prevalentemente asincrona**, cioè seguita quando si vuole, con forme di interazione tra discenti, docenti e tutor attraverso una piattaforma. È diversa dalla **videoconferenza sincrona**, una lezione in diretta che l’Accordo ammette per quasi tutti i corsi.',
+          'Dal 24 maggio 2026, finito il periodo transitorio, valgono solo le regole del nuovo Accordo.',
+        ],
+      },
+      {
+        titolo: 'Quali corsi si possono fare online',
+        blocchi: [
+          'Il quadro dell’Accordo (punto 3.5) indica per ogni corso se l’e-learning è consentito.',
+          {
+            ul: [
+              '**Lavoratori, formazione generale**: sì.',
+              '**Lavoratori, formazione specifica**: solo per il **rischio basso**. Per medio e alto solo in progetti individuati dalle Regioni; e nelle aziende a rischio basso non vale per chi svolge mansioni a rischio medio o alto.',
+              '**Preposti**: no, né per il corso né per l’aggiornamento.',
+              '**Dirigenti** e **datore di lavoro**: sì, corso e aggiornamento.',
+              '**Datore di lavoro che fa da RSPP**: no per il corso, sì per l’aggiornamento.',
+              '**RSPP e ASPP**: solo il **modulo A**; l’aggiornamento sì.',
+              '**Coordinatore per la sicurezza**: solo il modulo giuridico; l’aggiornamento sì.',
+              '**Spazi confinati** e **conduzione di attrezzature** (carrelli, gru, piattaforme): no, né corso né aggiornamento.',
+            ],
+          },
+          'Fuori dall’Accordo: per l’**RLS** decide il contratto collettivo; **antincendio** e **primo soccorso** hanno regole proprie e prove pratiche in presenza. Il quadro completo è nella pagina [durata e scadenza dei corsi](/durata-scadenza-corsi-sicurezza).',
+        ],
+      },
+      {
+        titolo: 'I requisiti di un corso e-learning valido',
+        blocchi: [
+          'Per l’Accordo (punto 3.3) chi eroga un corso online deve avere:',
+          {
+            ul: [
+              'una **piattaforma (LMS)** che registra lo svolgimento e il completamento delle lezioni, la partecipazione attiva, la durata di ogni collegamento e l’esito delle verifiche;',
+              'contenuti in formato **SCORM** o equivalente, per tracciare la fruizione di ogni unità didattica;',
+              'un **responsabile del progetto formativo**, un **tutor di contenuto** esperto della materia e un **tutor di processo** che assiste i partecipanti;',
+              'un **documento progettuale** con programma, docenti, modalità di verifica e tempi di fruizione, che il partecipante deve poter vedere al momento dell’iscrizione.',
+            ],
+          },
+          'Ogni percorso si chiude con una **verifica finale** di apprendimento, obbligatoria per legge (art. 37, comma 2, D.Lgs. 81/2008).',
+        ],
+      },
+      {
+        titolo: 'Come riconoscere un corso online in regola',
+        blocchi: [
+          {
+            ol: [
+              'Controlla che **quel corso** sia tra quelli che l’Accordo consente in e-learning (sezione sopra).',
+              'Verifica **chi è il soggetto formatore** indicato: è lui che firma l’attestato e risponde dei requisiti.',
+              'Controlla che **ore e programma** corrispondano a quelli dell’Accordo per quella figura.',
+              'Assicurati che ci sia una **verifica finale** e un tutor raggiungibile.',
+              'Chiedi un **attestato verificabile**, con nome, codice fiscale, corso, ore, date e soggetto formatore.',
+            ],
+          },
+          'Un corso molto più corto del previsto o senza verifica finale non mette in regola l’azienda, anche se rilascia un attestato.',
+        ],
+      },
+      {
+        titolo: 'I nostri corsi online',
+        blocchi: [
+          'I [corsi di sicurezza sul lavoro online](/corsi-sicurezza) che proponiamo sono erogati in convenzione con O.P.N. Italia Lavoro, solo per i percorsi che l’Accordo 2025 consente in e-learning. Si chiudono con il test finale e l’attestato è verificabile tramite QR code. I corsi che non si possono fare online li organizziamo in presenza, su preventivo.',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Il corso di sicurezza online ha lo stesso valore di quello in aula?', r: 'Sì, per i corsi che l’Accordo Stato-Regioni 2025 consente in e-learning, se erogati da un soggetto formatore con piattaforma tracciata, tutor e verifica finale.' },
+      { d: 'Il corso preposti si può fare online?', r: 'No. L’Accordo 2025 non consente l’e-learning per i preposti, né per il corso né per l’aggiornamento. È ammessa la videoconferenza sincrona.' },
+      { d: 'La formazione specifica si può fare online?', r: 'Solo per le attività a rischio basso. Per rischio medio e alto serve aula o videoconferenza, salvo progetti individuati dalle Regioni.' },
+      { d: 'Gli aggiornamenti si possono fare online?', r: 'Quasi tutti sì: lavoratori, dirigenti, datore di lavoro, datore di lavoro RSPP, RSPP e ASPP, coordinatori. Non quelli dei preposti, degli spazi confinati e delle attrezzature.' },
+    ],
+    fonti: [
+      { nome: 'Accordo Stato-Regioni rep. atti n. 59/CSR del 17 aprile 2025, punti 3.3 e 3.5 — nel Testo unico D.Lgs. 81/2008 dell’Ispettorato, edizione ottobre 2026', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['corsi-obbligatori-sicurezza-lavoro', 'rspp-datore-di-lavoro'],
+    corsi: ['formazione-generale-lavoratori-4h', 'formazione-specifica-rischio-basso-4h', 'aggiornamento-lavoratori-tutti-rischi-6h', 'datore-di-lavoro-16h'],
+  },
+
+  {
+    slug: 'rspp-datore-di-lavoro',
+    tema: 'sicurezza',
+    titolo: 'RSPP datore di lavoro: quando è possibile e che formazione serve con l’Accordo 2025',
+    breve: 'In quali aziende il titolare può fare da RSPP, il nuovo percorso (16 ore + modulo comune + modulo di settore), l’aggiornamento e cosa vale dei vecchi corsi.',
+    titoloSeo: 'RSPP Datore di Lavoro: Corso e Requisiti con l’Accordo 2025',
+    descrizione:
+      'RSPP datore di lavoro con l’Accordo 2025: in quali aziende è possibile, corso di 16 ore, modulo comune e di settore, aggiornamento e vecchi attestati.',
+    intro:
+      'Nelle aziende più piccole il titolare può fare da RSPP, cioè guidare lui stesso il servizio di prevenzione e protezione. Con l’Accordo Stato-Regioni del 17 aprile 2025 il percorso di formazione è cambiato. Ecco quando è possibile, cosa bisogna frequentare e cosa vale dei corsi fatti prima.',
+    inBreve: [
+      'Il datore di lavoro può fare da RSPP fino a **30 lavoratori** (artigiani, industria, agricoltura), **20** (pesca) o **200** (altre aziende), salvo le attività escluse.',
+      'Il percorso è: corso **datore di lavoro di 16 ore**, poi **modulo comune di 8 ore**, più un **modulo di settore** per agricoltura, pesca, costruzioni e chimico.',
+      'La formazione da RSPP **non si fa in e-learning**; l’**aggiornamento** di 8 ore ogni 5 anni sì.',
+      'Il corso datore di lavoro di 16 ore va concluso **entro il 24 maggio 2027** da tutti i datori di lavoro.',
+      'I vecchi corsi RSPP datore di lavoro (16, 32 o 48 ore) valgono come **credito** per il modulo comune e, con il codice ATECO giusto, per quello di settore.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Quando il datore di lavoro può fare da RSPP',
+        blocchi: [
+          'L’art. 34 del D.Lgs. 81/2008 permette al datore di lavoro di svolgere direttamente i compiti del servizio di prevenzione e protezione, informando prima l’RLS, nei casi dell’Allegato II:',
+          {
+            ul: [
+              '**aziende artigiane e industriali** fino a **30 lavoratori**;',
+              '**aziende agricole e zootecniche** fino a **30 lavoratori**;',
+              '**aziende della pesca** fino a **20 lavoratori**;',
+              '**altre aziende** fino a **200 lavoratori**.',
+            ],
+          },
+          'Sono escluse, tra le altre, le aziende a rischio di incidente rilevante, centrali termoelettriche, impianti nucleari, attività estrattive, fabbriche e depositi di esplosivi, strutture sanitarie di ricovero e cura. Se il datore di lavoro svolge anche primo soccorso e antincendio, deve fare i corsi specifici per quei ruoli.',
+        ],
+      },
+      {
+        titolo: 'Il nuovo percorso con l’Accordo 2025',
+        blocchi: [
+          {
+            ol: [
+              '**Corso per datore di lavoro, 16 ore**: obbligatorio per tutti i datori di lavoro ed è propedeutico, cioè va fatto prima.',
+              '**Modulo comune, 8 ore**: valutazione dei rischi e redazione del DVR, fattori di rischio, misure di prevenzione e protezione, DPI, segnaletica, con un’esercitazione su un caso del proprio settore.',
+              '**Modulo integrativo di settore**, solo per alcune attività: agricoltura, silvicoltura e zootecnia (16 ore), pesca (12 ore), costruzioni (16 ore), chimico e petrolchimico (16 ore).',
+            ],
+          },
+          'La formazione da RSPP (modulo comune e moduli integrativi) si svolge **in presenza o in videoconferenza sincrona**: l’Accordo non consente l’e-learning. Il corso da datore di lavoro di 16 ore, invece, si può seguire anche [online](/corsi-sicurezza/datore-di-lavoro-16h).',
+        ],
+      },
+      {
+        titolo: 'La scadenza del 24 maggio 2027',
+        blocchi: [
+          'L’Accordo chiede che **tutti i datori di lavoro** concludano il corso di 16 ore **entro 24 mesi** dalla sua entrata in vigore, il giorno della pubblicazione in Gazzetta Ufficiale (24 maggio 2025): quindi entro il **24 maggio 2027**. Vale anche per chi non fa da RSPP.',
+          'I corsi per datore di lavoro già fatti prima dell’Accordo sono riconosciuti se i contenuti sono conformi; l’aggiornamento parte dalla data di fine corso indicata nell’attestato.',
+        ],
+      },
+      {
+        titolo: 'L’aggiornamento',
+        blocchi: [
+          'Il datore di lavoro che fa da RSPP si aggiorna ogni **5 anni** con almeno **8 ore**, a partire dalla data di fine del modulo comune. Se ha frequentato un modulo di settore e ne ha ancora bisogno, l’aggiornamento comprende anche quei temi. L’aggiornamento si può fare in e-learning: trovi l’[aggiornamento RSPP datore di lavoro di 8 ore](/corsi-sicurezza/aggiornamento-rspp-datore-lavoro-8h).',
+        ],
+      },
+      {
+        titolo: 'Cosa vale dei vecchi corsi',
+        blocchi: [
+          'Chi ha frequentato il corso RSPP datore di lavoro con l’Accordo del 21 dicembre 2011 conserva un **credito totale per il modulo comune**:',
+          {
+            ul: [
+              '**rischio basso (16 ore)**: credito per il modulo comune;',
+              '**rischio medio (32 ore)**: anche per il modulo di agricoltura o pesca, se l’attestato riporta i codici ATECO A 01-03;',
+              '**rischio alto (48 ore)**: anche per il modulo costruzioni (ATECO F) o chimico (ATECO C 19-20), se indicati nell’attestato.',
+            ],
+          },
+          'Il corso per datore di lavoro di 16 ore non compare nella tabella dei crediti del vecchio percorso RSPP, e l’Accordo precisa che dove una formazione non è in tabella non c’è credito. Se hai un vecchio attestato RSPP e non sai se ti basta, [scrivici](/chi-siamo): lo verifichiamo insieme.',
+        ],
+      },
+      {
+        titolo: 'Cosa rischia chi fa da RSPP senza formazione',
+        blocchi: [
+          'Il datore di lavoro che svolge i compiti di RSPP senza aver frequentato la formazione prevista rischia l’**arresto da tre a sei mesi** o un’**ammenda da 3.559,60 a 9.112,57 euro** (art. 55, comma 1, lettera b, per la violazione dell’art. 34, comma 2).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Il datore di lavoro può fare da RSPP?', r: 'Sì, nelle aziende artigiane, industriali e agricole fino a 30 lavoratori, nella pesca fino a 20 e nelle altre aziende fino a 200, salvo le attività escluse dall’Allegato II del D.Lgs. 81/2008.' },
+      { d: 'Quante ore dura il corso RSPP datore di lavoro?', r: 'Con l’Accordo 2025 servono il corso per datore di lavoro di 16 ore e il modulo comune di 8 ore, più un modulo di 12 o 16 ore per agricoltura, pesca, costruzioni e chimico.' },
+      { d: 'Il corso RSPP datore di lavoro si può fare online?', r: 'Il modulo comune e i moduli di settore no: servono aula o videoconferenza sincrona. Il corso datore di lavoro di 16 ore e l’aggiornamento di 8 ore si possono fare in e-learning.' },
+      { d: 'Entro quando il datore di lavoro deve fare il corso di 16 ore?', r: 'L’Accordo chiede di concluderlo entro 24 mesi dalla sua entrata in vigore, cioè entro il 24 maggio 2027.' },
+      { d: 'Il vecchio corso RSPP datore di lavoro vale ancora?', r: 'Sì come credito per il modulo comune e, se l’attestato riporta il codice ATECO del settore, per il modulo integrativo. Il corso da datore di lavoro di 16 ore non è tra i crediti previsti.' },
+    ],
+    fonti: [
+      { nome: 'Accordo Stato-Regioni rep. atti n. 59/CSR del 17 aprile 2025 (parte II punto 4, parte IV, parte VII) — nel Testo unico D.Lgs. 81/2008 dell’Ispettorato, edizione ottobre 2026', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+      { nome: 'D.Lgs. 81/2008, art. 34, art. 55 e Allegato II — stessa fonte', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['corso-sicurezza-online-valido', 'corsi-obbligatori-sicurezza-lavoro'],
+    corsi: ['datore-di-lavoro-16h', 'aggiornamento-rspp-datore-lavoro-8h', 'aggiornamento-datore-lavoro-6h'],
+  },
 ];
 
 /** Strumenti già presenti sul sito, mostrati nell'indice delle guide. */

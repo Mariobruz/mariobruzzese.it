@@ -108,8 +108,8 @@ export default function GuidaPagina() {
           <section className="mt-12 text-sm text-gray-600">
             <h2 className="text-lg font-bold text-gray-900">Fonti</h2>
             <ul className="mt-2 list-disc pl-5 space-y-1">
-              {g.fonti.map((f) => (
-                <li key={f.url}><a href={f.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2 hover:text-[#0b7a5e]">{f.nome}</a></li>
+              {g.fonti.map((f, i) => (
+                <li key={`${i}-${f.url}`}><a href={f.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2 hover:text-[#0b7a5e]">{f.nome}</a></li>
               ))}
             </ul>
             <p className="mt-3">Le regole dei fondi cambiano nel tempo: prima di decidere verifica sempre i documenti in vigore.</p>
