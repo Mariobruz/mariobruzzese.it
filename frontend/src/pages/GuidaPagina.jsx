@@ -27,10 +27,32 @@ export function Testo({ s }) {
   });
 }
 
+/** Prezzi letti dal catalogo, così la guida non resta indietro quando cambiano. */
+function Prezzi({ ids }) {
+  const catalogo = corsiPubblicabili();
+  const righe = ids.map((id) => catalogo.find((c) => c.id === id)).filter(Boolean);
+  return (
+    <div className="overflow-hidden rounded-2xl border border-gray-200">
+      <ul className="divide-y divide-gray-200">
+        {righe.map((c) => (
+          <li key={c.id} className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+            <Link to={`/corsi-sicurezza/${c.id}`} className="font-semibold text-[#0f2742] hover:text-[#0b7a5e]">
+              {c.titolo} <span className="font-normal text-gray-500">· {c.ore} ore</span>
+            </Link>
+            <span className="shrink-0 font-bold text-[#0b7a5e]">{c.prezzo} €</span>
+          </li>
+        ))}
+      </ul>
+      <p className="bg-[#eef8f2] px-4 py-2 text-sm text-gray-600 sm:px-5">Prezzi a partecipante, IVA compresa.</p>
+    </div>
+  );
+}
+
 function Blocco({ b }) {
   if (typeof b === 'string') return <p><Testo s={b} /></p>;
   if (b.ul) return <ul className="list-disc pl-6 space-y-2 marker:text-[#0b7a5e]">{b.ul.map((x) => <li key={x}><Testo s={x} /></li>)}</ul>;
   if (b.ol) return <ol className="list-decimal pl-6 space-y-2 marker:font-bold marker:text-[#0b7a5e]">{b.ol.map((x) => <li key={x}><Testo s={x} /></li>)}</ol>;
+  if (b.prezzi) return <Prezzi ids={b.prezzi} />;
   return null;
 }
 

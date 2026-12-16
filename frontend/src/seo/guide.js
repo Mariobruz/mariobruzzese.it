@@ -4,6 +4,7 @@
  * tema: 'fondi' o 'sicurezza' (decide sezione dell'indice e colonna laterale);
  * corsi: id dei corsi E-learning collegati (solo guide sulla sicurezza);
  * preventivo: testo del messaggio WhatsApp quando il corso si fa solo in presenza.
+ * Blocco { prezzi: [id corsi] }: tabella con ore e prezzo letti dal catalogo.
  *
  * Sorgente unica: la usano sia le pagine React (GuidaPagina, GuideIndice) sia
  * il prerender (pages.js), che mette tutto il testo nell'HTML statico.
@@ -891,6 +892,158 @@ const guide = [
     correlati: ['corso-sicurezza-online-valido', 'corsi-obbligatori-sicurezza-lavoro'],
     corsi: ['datore-di-lavoro-16h', 'aggiornamento-rspp-datore-lavoro-8h', 'aggiornamento-datore-lavoro-6h'],
   },
+  {
+    slug: 'quanto-costa-corso-sicurezza-lavoro',
+    tema: 'sicurezza',
+    titolo: 'Quanto costa un corso di sicurezza sul lavoro',
+    breve: 'Da cosa dipende il prezzo dei corsi di sicurezza, i prezzi dei nostri corsi online, chi paga e quanto costa non fare la formazione.',
+    titoloSeo: 'Quanto Costa un Corso di Sicurezza sul Lavoro: Prezzi e Fattori',
+    descrizione:
+      'Quanto costa un corso di sicurezza sul lavoro: cosa fa variare il prezzo, prezzi dei corsi online, chi paga, finanziamenti e costo delle sanzioni.',
+    intro:
+      'Il prezzo di un corso di sicurezza sul lavoro cambia molto da un corso all’altro: dipende dalle ore, dalla modalità e da quante persone devi formare. Ecco cosa incide sul costo, quanto costano i nostri corsi online e quanto costa, invece, non fare la formazione.',
+    inBreve: [
+      'Il costo dipende da **ore**, **modalità** (online, videoconferenza o aula) e **numero di partecipanti**.',
+      'Online si paga **a partecipante**; in aula conta il costo della **classe** (docente, sede, trasferte).',
+      'Paga sempre il **datore di lavoro**: la formazione è in orario di lavoro e non costa nulla al lavoratore.',
+      'Alcuni Avvisi dei **fondi interprofessionali** finanziano anche la formazione obbligatoria, a certe condizioni.',
+      'Non fare la formazione costa di più: ammenda fino a **7.403,96 euro**, raddoppiata oltre i 5 lavoratori.',
+    ],
+    sezioni: [
+      {
+        titolo: 'Cosa fa variare il prezzo',
+        blocchi: [
+          {
+            ul: [
+              '**Durata**: un corso di 4 ore costa meno di uno di 16 o 32. Le ore minime le fissa l’Accordo Stato-Regioni 2025 per ogni figura.',
+              '**Modalità**: l’e-learning ha un prezzo fisso a persona; in aula o in videoconferenza si pagano docente, sede e organizzazione, e il costo si divide tra i partecipanti.',
+              '**Numero di partecipanti**: in aula una classe piena costa meno a testa; online il prezzo resta lo stesso per ogni iscritto.',
+              '**Corso o aggiornamento**: l’aggiornamento è più breve e quindi costa meno del corso iniziale.',
+              '**Soggetto formatore e attestato**: un corso economico ma non conforme all’Accordo non mette in regola l’azienda e va rifatto.',
+            ],
+          },
+        ],
+      },
+      {
+        titolo: 'I prezzi dei nostri corsi online',
+        blocchi: [
+          'I prezzi di alcuni dei nostri corsi e-learning, a partecipante, con pagamento online al momento dell’iscrizione:',
+          { prezzi: ['formazione-generale-lavoratori-4h', 'formazione-specifica-rischio-basso-4h', 'aggiornamento-lavoratori-tutti-rischi-6h', 'datore-di-lavoro-16h', 'dirigenti-12h', 'rls-32h', 'aggiornamento-rspp-datore-lavoro-8h'] },
+          'Tutti i corsi, con programma e attestato, sono nel catalogo dei [corsi di sicurezza sul lavoro online](/corsi-sicurezza). I corsi che non si possono fare online (preposti, antincendio, primo soccorso) li organizziamo in presenza, con un preventivo sulla base di sede e numero di partecipanti.',
+        ],
+      },
+      {
+        titolo: 'Chi paga e i costi che non si vedono',
+        blocchi: [
+          'La formazione è un obbligo del datore di lavoro: si svolge **durante l’orario di lavoro** e **non può costare nulla al lavoratore** (art. 37, comma 12, D.Lgs. 81/2008).',
+          'Oltre al prezzo del corso, il datore di lavoro paga le ore di lavoro dedicate alla formazione e, per l’aula, eventuali trasferte e fermi. L’e-learning, dove è consentito, riduce questi costi perché ognuno lo segue quando il lavoro lo permette.',
+        ],
+      },
+      {
+        titolo: 'Si può farla finanziare?',
+        blocchi: [
+          'I **fondi interprofessionali** finanziano la formazione dei dipendenti con lo 0,30% che l’azienda versa già all’INPS. Per la formazione obbligatoria sulla sicurezza dipende dallo strumento: alcuni Avvisi la ammettono con condizioni precise (in orario di lavoro, con attestati conformi), altri la escludono. Come funziona lo trovi nella [guida ai fondi interprofessionali](/guide/fondi-interprofessionali) e in quella su [FonARCom](/guide/fonarcom).',
+          'I nostri corsi online invece sono a pagamento e non passano dai fondi. Per un piano finanziato, [verifichiamo insieme le risorse della tua azienda](/formazione-finanziata).',
+        ],
+      },
+      {
+        titolo: 'Quanto costa non farla',
+        blocchi: [
+          'Se manca la formazione obbligatoria di lavoratori, preposti, dirigenti, addetti alle emergenze o RLS, il datore di lavoro e il dirigente rischiano l’**arresto da due a quattro mesi** o un’**ammenda da 1.708,61 a 7.403,96 euro** (art. 55, comma 5, lettera c). Gli importi **raddoppiano** se la violazione riguarda più di 5 lavoratori e **triplicano** oltre i 10.',
+          'Quali corsi servono, figura per figura, lo trovi nella guida ai [corsi obbligatori sulla sicurezza](/guide/corsi-obbligatori-sicurezza-lavoro).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Quanto costa un corso di sicurezza per i lavoratori?', r: 'Dipende da ore e modalità. Online, i nostri corsi per lavoratori hanno un prezzo fisso a partecipante, indicato nella scheda di ogni corso; in aula il costo dipende da sede e numero di partecipanti.' },
+      { d: 'Chi paga il corso di sicurezza?', r: 'Il datore di lavoro. La formazione si svolge durante l’orario di lavoro e non può comportare costi per il lavoratore.' },
+      { d: 'Il corso online costa meno di quello in aula?', r: 'Di solito sì, perché non ci sono docente in aula, sede e trasferte, e ognuno lo segue quando può. Ma si può fare online solo per i corsi che l’Accordo Stato-Regioni 2025 consente in e-learning.' },
+      { d: 'Si può pagare il corso con i fondi interprofessionali?', r: 'Per la formazione obbligatoria dipende dallo strumento del fondo: alcuni Avvisi la finanziano con condizioni, altri no. I corsi online a pagamento non passano dai fondi.' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 37 e 55)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+      { nome: 'FonARCom — Avviso 04/2026 Voucher Azienda (formazione obbligatoria ammessa con condizioni)', url: 'https://www.fonarcom.it/wp-content/uploads/2026/06/AVVISO-04-2026-VOUCHER-AZIENDA.pdf' },
+    ],
+    correlati: ['corsi-obbligatori-sicurezza-lavoro', 'corso-sicurezza-online-valido'],
+    corsi: ['formazione-generale-lavoratori-4h', 'aggiornamento-lavoratori-tutti-rischi-6h', 'datore-di-lavoro-16h'],
+  },
+
+  {
+    slug: 'addetti-antincendio-primo-soccorso',
+    tema: 'sicurezza',
+    titolo: 'Addetti antincendio e primo soccorso: chi deve fare i corsi e quante ore',
+    breve: 'Obbligo di designare gli addetti alle emergenze, livelli di rischio incendio, gruppi A, B e C del primo soccorso, ore dei corsi e aggiornamenti.',
+    titoloSeo: 'Corso Antincendio e Primo Soccorso: Chi Deve Farlo e Quante Ore',
+    descrizione:
+      'Addetti antincendio e primo soccorso: obbligo di designazione, livelli 1-2-3 (DM 2 settembre 2021), gruppi A-B-C (DM 388/2003), ore dei corsi e aggiornamenti.',
+    intro:
+      'In ogni azienda qualcuno deve sapere cosa fare in caso di incendio o di malore. Sono gli addetti alle emergenze: il datore di lavoro li deve designare e formare. Ecco chi sono, come si calcolano le ore dei corsi e ogni quanto vanno aggiornati.',
+    inBreve: [
+      'Il datore di lavoro **designa** gli addetti antincendio e primo soccorso (art. 18, comma 1, lettera b); nelle aziende piccole può farlo **lui stesso**.',
+      '**Antincendio**: corso di 4, 8 o 16 ore secondo il **livello di rischio** (1, 2 o 3), aggiornamento **almeno ogni 5 anni**.',
+      '**Primo soccorso**: 16 ore nelle aziende del **gruppo A**, 12 nei **gruppi B e C**; aggiornamento **ogni 3 anni**.',
+      'Entrambi hanno una **parte pratica in presenza**: non si possono fare in e-learning.',
+    ],
+    sezioni: [
+      {
+        titolo: 'L’obbligo di designare gli addetti',
+        blocchi: [
+          'L’art. 18, comma 1, lettera b) del D.Lgs. 81/2008 obbliga il datore di lavoro a **designare preventivamente** i lavoratori incaricati di prevenzione incendi e lotta antincendio, evacuazione, salvataggio, primo soccorso e gestione dell’emergenza. Il numero non è fisso: dipende dalla valutazione dei rischi, dalle dimensioni e dai turni.',
+          'Nelle aziende dove può fare da RSPP (vedi la [guida all’RSPP datore di lavoro](/guide/rspp-datore-di-lavoro)) il datore di lavoro può svolgere anche questi compiti, frequentando gli stessi corsi (art. 34, comma 2-bis).',
+          'Se gli addetti non sono formati, il datore di lavoro e il dirigente rischiano l’arresto da due a quattro mesi o un’ammenda da 1.708,61 a 7.403,96 euro (art. 55, comma 5, lettera c, per la violazione dell’art. 37, comma 9).',
+        ],
+      },
+      {
+        titolo: 'Antincendio: i tre livelli e le ore',
+        blocchi: [
+          'Il **D.M. 2 settembre 2021** collega il corso al livello di rischio incendio dell’attività:',
+          {
+            ul: [
+              '**Livello 3 — corso di 16 ore**: attività a rischio elevato, per esempio stabilimenti a rischio di incidente rilevante, depositi al chiuso di materiali combustibili oltre 20.000 m², attività commerciali ed espositive aperte al pubblico oltre 10.000 m², alberghi con oltre 200 posti letto, ospedali e case di riposo, scuole e uffici con oltre 1.000 persone presenti.',
+              '**Livello 2 — corso di 8 ore**: attività soggette ai controlli dei Vigili del Fuoco (allegato I del D.P.R. 151/2011) non di livello 3, e cantieri con sostanze infiammabili e fiamme libere, esclusi quelli interamente all’aperto.',
+              '**Livello 1 — corso di 4 ore**: tutte le altre attività, dove le sostanze e le condizioni di lavoro rendono poco probabili incendi e propagazione delle fiamme.',
+            ],
+          },
+          'L’aggiornamento va fatto **almeno ogni 5 anni**: 2, 5 o 8 ore secondo il livello. Solo la **parte teorica** può essere svolta a distanza in modalità **sincrona** (videoconferenza); le esercitazioni con gli estintori sono in presenza. Per alcune attività (allegato IV del decreto) gli addetti devono anche ottenere l’**attestato di idoneità tecnica** dei Vigili del Fuoco.',
+          'Il **piano di emergenza** scritto, con i nomi degli addetti, è obbligatorio nei luoghi con almeno 10 lavoratori, in quelli aperti al pubblico con più di 50 persone presenti insieme e nelle attività soggette ai controlli dei Vigili del Fuoco.',
+        ],
+      },
+      {
+        titolo: 'Primo soccorso: gruppi A, B e C',
+        blocchi: [
+          'Il **D.M. 388/2003** classifica le aziende in tre gruppi:',
+          {
+            ul: [
+              '**Gruppo A**: attività industriali a rischio di incidente rilevante, centrali termoelettriche, impianti nucleari, attività estrattive, lavori in sotterraneo, fabbriche di esplosivi; aziende con più di 5 lavoratori in settori con indice infortunistico INAIL di inabilità permanente superiore a 4; aziende agricole con più di 5 lavoratori a tempo indeterminato.',
+              '**Gruppo B**: aziende con 3 o più lavoratori che non rientrano nel gruppo A.',
+              '**Gruppo C**: aziende con meno di 3 lavoratori che non rientrano nel gruppo A.',
+            ],
+          },
+          'Il corso dura **16 ore** nel gruppo A e **12 ore** nei gruppi B e C, con parte teorica e pratica tenuta da personale medico. La formazione va **ripetuta ogni 3 anni**, almeno per la parte pratica. Le aziende di gruppo A e B tengono la **cassetta di pronto soccorso**, quelle di gruppo C il **pacchetto di medicazione**; le aziende di gruppo A comunicano la propria classificazione all’ASL.',
+        ],
+      },
+      {
+        titolo: 'Come organizzare i corsi',
+        blocchi: [
+          'Antincendio e primo soccorso non si possono seguire in e-learning: li organizziamo **in presenza presso la tua sede**, con docenti qualificati e, per il primo soccorso, personale medico. Chiedi un preventivo con il pulsante in questa pagina indicando numero di addetti, livello di rischio incendio e gruppo dell’azienda.',
+          'Gli altri obblighi formativi sono nella guida ai [corsi obbligatori sulla sicurezza](/guide/corsi-obbligatori-sicurezza-lavoro); ore e scadenze di tutti i corsi nella pagina [durata e scadenza dei corsi](/durata-scadenza-corsi-sicurezza).',
+        ],
+      },
+    ],
+    faq: [
+      { d: 'Quanti addetti antincendio e primo soccorso servono?', r: 'La legge non fissa un numero: il datore di lavoro lo stabilisce con la valutazione dei rischi, tenendo conto di dimensioni, turni e presenza effettiva dei lavoratori.' },
+      { d: 'Quante ore dura il corso antincendio?', r: '4 ore per le attività di livello 1, 8 per il livello 2 e 16 per il livello 3, secondo il D.M. 2 settembre 2021. L’aggiornamento è almeno ogni 5 anni.' },
+      { d: 'Quante ore dura il corso di primo soccorso?', r: '16 ore per le aziende del gruppo A e 12 ore per i gruppi B e C (D.M. 388/2003). La formazione va ripetuta ogni 3 anni, almeno per la parte pratica.' },
+      { d: 'Il corso antincendio si può fare online?', r: 'Solo la parte teorica, in videoconferenza sincrona. Le esercitazioni pratiche si fanno in presenza; l’e-learning asincrono non è ammesso.' },
+      { d: 'Il datore di lavoro può fare da addetto antincendio e primo soccorso?', r: 'Sì, nelle aziende in cui può svolgere direttamente i compiti di RSPP, frequentando gli stessi corsi previsti per gli addetti.' },
+    ],
+    fonti: [
+      { nome: 'Ispettorato Nazionale del Lavoro — Testo unico D.Lgs. 81/2008, edizione ottobre 2026 (artt. 18, 34, 37, 55; D.M. 388/2003; D.M. 2 settembre 2021)', url: 'https://www.ispettorato.gov.it/files/2026/10/TU-81-08-Ed.-Ottobre-2026.pdf' },
+    ],
+    correlati: ['corsi-obbligatori-sicurezza-lavoro', 'rspp-datore-di-lavoro'],
+    corsi: [],
+    preventivo: 'Ciao, vorrei un preventivo per i corsi antincendio e primo soccorso in presenza.',
+  },
 ];
 
 /** Strumenti già presenti sul sito, mostrati nell'indice delle guide. */
@@ -911,6 +1064,7 @@ function bloccoHtml(b, base) {
   if (typeof b === 'string') return `<p>${inlineHtml(b, base)}</p>`;
   if (b.ul) return `<ul>${b.ul.map((x) => `<li>${inlineHtml(x, base)}</li>`).join('')}</ul>`;
   if (b.ol) return `<ol>${b.ol.map((x) => `<li>${inlineHtml(x, base)}</li>`).join('')}</ol>`;
+  if (b.prezzi) return `<p><a href="${base}/corsi-sicurezza">Prezzi aggiornati nel catalogo dei corsi</a></p>`;
   return '';
 }
 
