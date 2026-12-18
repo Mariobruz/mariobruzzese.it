@@ -365,7 +365,7 @@ pages.push({
   slug: 'chi-siamo',
   title: `Chi siamo | ${SITE}`,
   description:
-    'MB Consulting di Mario Bruzzese: formazione finanziata con i fondi interprofessionali dal 2018 e corsi di sicurezza sul lavoro online e in presenza.',
+    'MB Consulting di Mario Bruzzese: formazione finanziata con i fondi interprofessionali dal 2016 e corsi di sicurezza sul lavoro online e in presenza.',
   priority: '0.5',
   changefreq: 'yearly',
   schema: [

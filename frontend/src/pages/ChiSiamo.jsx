@@ -14,7 +14,7 @@ const ATTIVITA = [
   {
     icona: GraduationCap,
     titolo: 'Formazione finanziata',
-    testo: 'Dal 2018 aiutiamo le aziende a usare i fondi interprofessionali: verifica del fondo, piano formativo, organizzazione dei corsi e rendicontazione. I piani sono presentati e gestiti con enti di formazione che hanno i requisiti richiesti dal fondo.',
+    testo: 'Dal 2016 aiutiamo le aziende a usare i fondi interprofessionali: verifica del fondo, piano formativo, organizzazione dei corsi e rendicontazione. I piani sono presentati e gestiti con enti di formazione che hanno i requisiti richiesti dal fondo.',
     link: '/formazione-finanziata', azione: 'Per le aziende',
   },
   {
@@ -36,7 +36,7 @@ export default function ChiSiamo() {
     <div className="bg-white">
       <SEOHead
         title="Chi siamo"
-        description="MB Consulting di Mario Bruzzese: formazione finanziata con i fondi interprofessionali dal 2018 e corsi di sicurezza sul lavoro online e in presenza."
+        description="MB Consulting di Mario Bruzzese: formazione finanziata con i fondi interprofessionali dal 2016 e corsi di sicurezza sul lavoro online e in presenza."
         canonical="https://www.mariobruzzese.it/chi-siamo"
       />
 
@@ -44,7 +44,7 @@ export default function ChiSiamo() {
         <div className="max-w-6xl mx-auto px-6 py-12 lg:py-16">
           <h1 className="text-4xl sm:text-5xl font-bold leading-[1.1]">Chi siamo</h1>
           <p className="mt-5 max-w-3xl text-lg sm:text-xl text-gray-100 leading-relaxed">
-            MB Consulting è l’impresa di Mario Bruzzese, consulente per la formazione aziendale. Dal 2018 seguiamo le
+            MB Consulting è l’impresa di Mario Bruzzese, consulente per la formazione aziendale. Dal 2016 seguiamo le
             aziende nella formazione finanziata dai fondi interprofessionali e oggi offriamo anche i corsi obbligatori
             sulla sicurezza sul lavoro, online e in presenza.
           </p>
