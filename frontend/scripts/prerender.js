@@ -374,6 +374,37 @@ const sitemap =
 fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap, 'utf8');
 ok('sitemap.xml rigenerata');
 
+// feed-corsi.xml: catalogo per gli affiliati TradeTracker (feed prodotto).
+// Struttura e nomi dei campi come da guida TradeTracker (cap. 7: productFeed, campi predefiniti).
+// Si rigenera a ogni build dal catalogo, quindi prezzi e corsi sono sempre quelli del sito.
+// Solo dati pubblici: niente costi dei corsi.
+const nomeCategoria = Object.fromEntries((corsi.categorie || []).map((k) => [k.id, k.nome]));
+const tag = (nome, valore) => `    <${nome}>${esc(String(valore))}</${nome}>`;
+const feed =
+  `<?xml version="1.0" encoding="utf-8"?>\n<productFeed>\n` +
+  corsi
+    .map((c) =>
+      [
+        '  <product>',
+        tag('ID', c.id),
+        tag('name', c.titolo),
+        tag('description', c.seoDescrizione),
+        tag('price', Number(c.prezzo).toFixed(2)),
+        tag('currency', 'EUR'),
+        tag('productURL', `${BASE}/corsi-sicurezza/${c.id}`),
+        tag('imageURL', `${BASE}${c.immagine}`),
+        `    <categories>\n      <category>${esc(nomeCategoria[c.categoria] || c.categoria)}</category>\n    </categories>`,
+        tag('duration', `${c.ore} ore`),
+        tag('extraInfo', `Destinatari: ${c.destinatari}`),
+        tag('brand', 'MB Consulting'),
+        '  </product>',
+      ].join('\n')
+    )
+    .join('\n') +
+  `\n</productFeed>\n`;
+fs.writeFileSync(path.join(BUILD, 'feed-corsi.xml'), feed, 'utf8');
+ok(`feed-corsi.xml rigenerato (${corsi.length} corsi)`);
+
 console.log(`\n\x1b[32m✓\x1b[0m Prerender completato: ${pages.length} pagine + ${schede.length} schede corso (+ ${iscrizioni.length} iscrizioni).\n`);
 }
 
