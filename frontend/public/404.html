@@ -8,6 +8,12 @@
       // Quando GitHub Pages non trova la pagina, reindirizza qui
       // e noi rimandiamo all'index con il percorso corretto
       var l = window.location;
+      // Clic TradeTracker con il "?" mancante (/corsi/tt=...): lo passa al file di
+      // redirect su corsi.mariobruzzese.it con i parametri nella forma corretta.
+      var tt = l.pathname.match(/^\/corsi\/?(tt=.*)$/);
+      if (tt) {
+        l.replace('https://corsi.mariobruzzese.it/?' + tt[1] + (l.search ? '&' + l.search.slice(1) : '') + l.hash);
+      } else
       l.replace(
         l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') + '/?/' +
         l.pathname.slice(1).replace(/&/g, '~and~') +
